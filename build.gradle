@@ -48,7 +48,10 @@ sourceSets {
         runtimeClasspath += api.output
     }
     datagen {
-        java.srcDirs = ['src/datagen/java']
+        //NeoForge 21.4 removed the built-in model/data generators (BlockStateProvider, ItemModelProvider, ...),
+        //so the datagen source set can no longer compile. The generated output under src/datagen/generated is
+        //kept and is included in the main resources below, so the jar is complete without compiling datagen.
+        java.srcDirs = []
         resources.srcDirs = ['src/datagen/resources']
         compileClasspath += api.output + main.output
     }
