@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import java.util.function.Function;
 import net.minecraft.Util;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
@@ -18,10 +17,6 @@ public class PERenderType extends RenderType {
 		super(name, format, drawMode, bufferSize, useDelegate, needsSorting, setupTask, clearTask);
 	}
 
-	public static final RenderStateShard.ShaderStateShard POSITION_TEX_COLOR_SHADER = new RenderStateShard.ShaderStateShard(
-			GameRenderer::getPositionTexColorShader
-	);
-
 	public static final Function<ResourceLocation, RenderType> SPRITE_RENDERER = Util.memoize(resourceLocation -> {
 		RenderType.CompositeState state = RenderType.CompositeState.builder()
 				.setShaderState(RenderStateShard.POSITION_TEX_SHADER)
@@ -32,7 +27,7 @@ public class PERenderType extends RenderType {
 
 	public static final Function<ResourceLocation, RenderType> YEU_RENDERER = Util.memoize(resourceLocation -> {
 		RenderType.CompositeState state = RenderType.CompositeState.builder()
-				.setShaderState(POSITION_TEX_COLOR_SHADER)
+				.setShaderState(RenderStateShard.POSITION_TEXTURE_COLOR_SHADER)
 				.setTextureState(new RenderStateShard.TextureStateShard(resourceLocation, TriState.FALSE, false))
 				.setTransparencyState(TRANSLUCENT_TRANSPARENCY)
 				.setCullState(NO_CULL)

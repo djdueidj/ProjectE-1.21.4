@@ -36,6 +36,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ShapeRenderer;
 
 public class TransmutationRenderingOverlay implements LayeredDraw.Layer {
 
@@ -122,7 +123,7 @@ public class TransmutationRenderingOverlay implements LayeredDraw.Layer {
 							matrix.translate(pos.getX() - viewPosition.x, pos.getY() - viewPosition.y, pos.getZ() - viewPosition.z);
 							shape.forAllBoxes((minX, minY, minZ, maxX, maxY, maxZ) -> {
 								for (Direction value : Constants.DIRECTIONS) {
-									LevelRenderer.renderFace(matrix, builder, value, (float) minX, (float) minY, (float) minZ, (float) maxX, (float) maxY, (float) maxZ, 1, 1, 1, alpha);
+									ShapeRenderer.renderFace(matrix, builder, value, (float) minX, (float) minY, (float) minZ, (float) maxX, (float) maxY, (float) maxZ, 1, 1, 1, alpha);
 								}
 							});
 							matrix.popPose();

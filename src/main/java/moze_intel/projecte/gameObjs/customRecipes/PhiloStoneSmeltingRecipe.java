@@ -84,7 +84,7 @@ public class PhiloStoneSmeltingRecipe extends CustomRecipe {
 								if (matchingRecipes.isEmpty()) {
 									//If there are no matching recipes yet see if there are any recipes that match the current stack and add them if they are,
 									// if we didn't end up adding any elements that means there are no matching recipes so fail
-									if (!matchingRecipes.addAll(level.getRecipeManager().getRecipesFor(RecipeType.SMELTING, furnaceInput, level))) {
+									if (!matchingRecipes.addAll(((net.minecraft.server.level.ServerLevel) level).recipeAccess().getRecipesFor(RecipeType.SMELTING, furnaceInput, level))) {
 										return Collections.emptySet();
 									}
 								} else {

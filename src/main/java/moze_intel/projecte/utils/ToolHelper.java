@@ -605,7 +605,7 @@ public class ToolHelper {
 			//Note: This may not be the most optimal way of checking this, but it gives a decent enough estimate of it
 			//TODO: Do we want to try and come up with a better tag or check for if it is a replaceable plant?
 			if (aboveState.is(PETags.Blocks.FARMING_OVERRIDE) || aboveState.canBeReplaced() && aboveState.is(BlockTags.REPLACEABLE_BY_TREES)) {
-				return aboveState.getFluidState().isEmpty() && !aboveState.isSolidRender(level, abovePos);
+				return aboveState.getFluidState().isEmpty() && !aboveState.isSolidRender();
 			}
 			return false;
 		}

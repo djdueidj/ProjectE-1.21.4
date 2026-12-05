@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import moze_intel.projecte.gameObjs.block_entities.DMPedestalBlockEntity;
 import net.minecraft.SharedConstants;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.phys.Vec3;
 
 public class PedestalRenderer implements BlockEntityRenderer<DMPedestalBlockEntity> {
 
@@ -33,8 +34,7 @@ public class PedestalRenderer implements BlockEntityRenderer<DMPedestalBlockEnti
 				BlockPos pos = pedestal.getBlockPos();
 				AABB aabb = pedestal.getEffectBounds().move(-pos.getX(), -pos.getY(), -pos.getZ());
 				VertexConsumer vertexBuilder = renderer.getBuffer(RenderType.lines());
-				LevelRenderer.renderLineBox(matrix, vertexBuilder, aabb.minX, aabb.minY, aabb.minZ, aabb.maxX, aabb.maxY, aabb.maxZ,
-						1, 0, 1, 1, 1, 0, 1);
+				ShapeRenderer.renderLineBox(matrix, vertexBuilder, aabb, 1, 0, 1, 1);
 				matrix.popPose();
 			}
 			ItemStack stack = pedestal.getInventory().getStackInSlot(0);
@@ -52,12 +52,11 @@ public class PedestalRenderer implements BlockEntityRenderer<DMPedestalBlockEnti
 		}
 	}
 
-	@NotNull
 	@Override
-	public AABB getRenderBoundingBox(@NotNull DMPedestalBlockEntity pedestal) {
+	public boolean shouldRender(@NotNull DMPedestalBlockEntity pedestal, @NotNull Vec3 cameraPos) {
 		if (this.context.getEntityRenderer().shouldRenderHitBoxes()) {
-			return pedestal.getEffectBounds();
+			return true;
 		}
-		return BlockEntityRenderer.super.getRenderBoundingBox(pedestal);
+		return BlockEntityRenderer.super.shouldRender(pedestal, cameraPos);
 	}
 }

@@ -121,12 +121,7 @@ public record WorldTransmuteEntry(Either<ItemStack, FluidStack> input, Either<It
 	}
 
 	private static ItemStack itemFromBlock(BlockState state) {
-		try {
-			//We don't have a world or position, but try pick block anyways
-			return state.getCloneItemStack(null, null, null, null);
-		} catch (Exception e) {
-			//It failed, probably because of the null world and pos
-			return new ItemStack(state.getBlock());
-		}
+		//We don't have a world or position, so fall back to the plain block item
+		return new ItemStack(state.getBlock());
 	}
 }

@@ -58,23 +58,6 @@ public class PEJeiPlugin implements IModPlugin {
 			return null;
 		}
 
-		@NotNull
-		@Override
-		public String getLegacyStringSubtypeInfo(@NotNull ItemStack stack, @NotNull UidContext context) {
-			if (context == UidContext.Ingredient) {
-				Object mode = null;
-				if (stack.getItem() instanceof IModeChanger<?> modeChanger) {
-					mode = modeChanger.getMode(stack);
-				}
-				Long stored = stack.get(PEDataComponentTypes.STORED_EMC.get());
-				if (stored != null && stored > 0) {
-					return mode == null ? stored.toString() : mode + ";" + stored;
-				} else if (mode != null) {
-					return mode.toString();
-				}
-			}
-			return "";
-		}
 	};
 
 	@NotNull
