@@ -18,7 +18,7 @@ public class RecipeShapelessKleinStar extends WrappedShapelessRecipe {
 
 	@NotNull
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends net.minecraft.world.item.crafting.CraftingRecipe> getSerializer() {
 		return PERecipeSerializers.KLEIN.get();
 	}
 

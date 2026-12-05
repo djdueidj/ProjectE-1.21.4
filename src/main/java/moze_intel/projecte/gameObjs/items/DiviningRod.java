@@ -37,6 +37,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import moze_intel.projecte.utils.PlayerHelper;
+import java.util.ArrayList;
 
 public class DiviningRod extends ItemPE implements IItemMode<DiviningMode> {
 

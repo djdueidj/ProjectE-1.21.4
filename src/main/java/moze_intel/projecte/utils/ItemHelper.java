@@ -139,7 +139,7 @@ public final class ItemHelper {
 	}
 
 	public static boolean isRepairableDamagedItem(ItemStack stack) {
-		return stack.isDamageableItem() && stack.isRepairable() && stack.getDamageValue() > 0;
+		return stack.isDamageableItem() && stack.getDamageValue() > 0;
 	}
 
 	/**

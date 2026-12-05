@@ -58,6 +58,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 import net.minecraft.world.item.crafting.RecipeAccess;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
 
 public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider, RecipeCraftingHolder {
 
@@ -495,7 +497,7 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 		List<RecipeHolder<?>> list = new ArrayList<>();
 		for (Iterator<Object2IntMap.Entry<ResourceLocation>> iterator = Object2IntMaps.fastIterator(recipesUsed); iterator.hasNext(); ) {
 			Object2IntMap.Entry<ResourceLocation> entry = iterator.next();
-			Optional<RecipeHolder<?>> optionalRecipe = recipeManager.byKey(entry.getKey());
+			Optional<RecipeHolder<?>> optionalRecipe = recipeManager.byKey(ResourceKey.create(Registries.RECIPE, entry.getKey()));
 			if (optionalRecipe.isPresent()) {
 				RecipeHolder<?> recipeHolder = optionalRecipe.get();
 				list.add(recipeHolder);

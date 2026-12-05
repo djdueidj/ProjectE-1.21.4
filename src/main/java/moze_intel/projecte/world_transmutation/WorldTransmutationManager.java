@@ -116,20 +116,16 @@ public class WorldTransmutationManager implements PreparableReloadListener {
 		for (Entry<ResourceLocation, JsonElement> entry : object.entrySet()) {
 			ResourceLocation file = entry.getKey();//<domain>:foo/bar
 			DataResult<Optional<WithConditions<WorldTransmutationFile>>> result = WorldTransmutationFile.CONDITIONAL_CODEC.parse(registryOps, entry.getValue());
-			if (result.result().isPresent()) {
-				Optional<WithConditions<WorldTransmutationFile>> decoded = result.result();
-				if (decoded.isPresent()) {
-					for (IWorldTransmutation transmutation : decoded.get().carrier().transmutations()) {
-						SequencedSet<IWorldTransmutation> transmutations = builder.computeIfAbsent(transmutation.origin().value(), SET_BUILDER);
-						if (transmutations.add(transmutation)) {
-							PECore.debugLog("World Transmutation File: '{}' registered {}", file, transmutation);
-						} else {
-							PECore.debugLog("World Transmutation File: '{}' registered {}. Skipped as it was identical to an already registered transmutation",
-									file, transmutation);
-						}
+			Optional<WithConditions<WorldTransmutationFile>> decoded = result.result().flatMap(optional -> optional);
+			if (decoded.isPresent()) {
+				for (IWorldTransmutation transmutation : decoded.get().carrier().transmutations()) {
+					SequencedSet<IWorldTransmutation> transmutations = builder.computeIfAbsent(transmutation.origin().value(), SET_BUILDER);
+					if (transmutations.add(transmutation)) {
+						PECore.debugLog("World Transmutation File: '{}' registered {}", file, transmutation);
+					} else {
+						PECore.debugLog("World Transmutation File: '{}' registered {}. Skipped as it was identical to an already registered transmutation",
+								file, transmutation);
 					}
-				} else {
-					PECore.debugLog("Skipping loading world transmutation file {} as its conditions were not met", file);
 				}
 			} else {
 				result.ifError(error -> PECore.LOGGER.error("Parsing error loading world transmutation file {}: {}", file, error.message()));
