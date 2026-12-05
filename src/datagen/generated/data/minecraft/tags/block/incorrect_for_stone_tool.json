@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:needs_diamond_tool",
+    "#minecraft:needs_iron_tool",
+    "#projecte:needs_dark_matter_tool",
+    "#projecte:needs_red_matter_tool"
+  ]
+}

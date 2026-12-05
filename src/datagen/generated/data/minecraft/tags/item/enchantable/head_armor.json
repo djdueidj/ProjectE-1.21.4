@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "remove": [
+    "projecte:dm_helmet",
+    "projecte:rm_helmet",
+    "projecte:gem_helmet"
+  ],
+  "values": []
+}

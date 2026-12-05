@@ -22,21 +22,26 @@ jobs:
           name: jars
           path: build/libs/*.jar
           if-no-files-found: warn
-      - name: Server smoke test (non blocking)
+      - name: Production server smoke test
         run: |
-          mkdir -p run
-          echo "eula=true" > run/eula.txt
-          printf 'level-type=minecraft\:flat\nonline-mode=false\nmax-tick-time=-1\n' > run/server.properties
-          ( timeout 300 ./gradlew runServer --no-daemon --stacktrace > run1.log 2>&1 || true ) &
+          WS=$GITHUB_WORKSPACE
+          mkdir -p "$RUNNER_TEMP/srv" && cd "$RUNNER_TEMP/srv"
+          curl -sL -o installer.jar https://maven.neoforged.net/releases/net/neoforged/neoforge/21.4.161/neoforge-21.4.161-installer.jar
+          java -jar installer.jar --installServer
+          mkdir -p mods
+          cp "$WS"/build/libs/projecte-*.jar mods/ 2>/dev/null || true
+          ls mods
+          echo "eula=true" > eula.txt
+          printf 'level-type=minecraft\:flat\nonline-mode=false\nmax-tick-time=-1\n' > server.properties
+          ( timeout 260 ./run.sh nogui > server.log 2>&1 || true ) &
           GP=$!
-          sleep 170
-          mkdir -p run/jstack
+          sleep 150
+          mkdir -p jstack
           for p in $(ls /proc | grep -E '^[0-9]+$'); do
-            if grep -qa "net.minecraft.server.Main\|devlaunch" /proc/$p/cmdline 2>/dev/null; then
-              jstack -l $p > run/jstack/$p.txt 2>&1 || true
+            if grep -qa "minecraft.server.Main\|neoforge" /proc/$p/cmdline 2>/dev/null; then
+              jstack -l $p > jstack/$p.txt 2>&1 || true
             fi
           done
-          cp run1.log run/ 2>/dev/null || true
           wait $GP || true
       - name: Server log
         if: always()
@@ -44,7 +49,7 @@ jobs:
         with:
           name: server-log
           path: |
-            run/logs/
-            run/jstack/
-            run/run1.log
+            ${{ runner.temp }}/srv/server.log
+            ${{ runner.temp }}/srv/jstack/
+            ${{ runner.temp }}/srv/logs/
           if-no-files-found: ignore

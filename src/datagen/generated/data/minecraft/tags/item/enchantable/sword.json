@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "remove": [
+    "projecte:dm_sword",
+    "projecte:rm_sword",
+    "projecte:rm_katar"
+  ],
+  "values": []
+}
