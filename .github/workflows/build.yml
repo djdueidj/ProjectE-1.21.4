@@ -85,7 +85,7 @@ jobs:
           rm -f "$WS/run/saves/SmokeWorld/session.lock"
           cp "$RUNNER_TEMP/srv/mods/AvaritiaNeo.jar" "$WS/run/mods/" 2>/dev/null || true
           mkdir -p "$WS/run"
-          printf 'version:3955\nrenderDistance:2\nsimulationDistance:2\ngraphicsMode:0\nmipmapLevels:0\ncustomColors:true\nfancyGraphics:false\nparticles:2\nguiScale:2\nmaxFps:30\nfullscreen:false\npauseOnLostFocus:false\nao:false\n' > "$WS/run/options.txt"
+          printf 'version:3955\nonboardAccessibility:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:2\nsimulationDistance:2\ngraphicsMode:0\nmipmapLevels:0\ncustomColors:true\nfancyGraphics:false\nparticles:2\nguiScale:2\nmaxFps:30\nfullscreen:false\npauseOnLostFocus:false\nao:false\n' > "$WS/run/options.txt"
           Xvfb :99 -screen 0 1280x800x24 +extension GLX &
           sleep 3
           export DISPLAY=:99
