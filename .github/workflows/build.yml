@@ -26,16 +26,18 @@ jobs:
         run: |
           mkdir -p run
           echo "eula=true" > run/eula.txt
-          printf 'level-type=minecraft\:flat\nonline-mode=false\n' > run/server.properties
-          ./gradlew runServer --no-daemon --stacktrace > run/console.log 2>&1 &
-          GPID=$!
-          sleep 200
-          mkdir -p run/threads
-          for p in $(jps -q); do
-            jcmd $p Thread.print > run/threads/dump-$p.txt 2>&1 || true
+          printf 'level-type=minecraft\:flat\nonline-mode=false\nmax-tick-time=-1\n' > run/server.properties
+          ( timeout 300 ./gradlew runServer --no-daemon --stacktrace > run1.log 2>&1 || true ) &
+          GP=$!
+          sleep 170
+          mkdir -p run/jstack
+          for p in $(ls /proc | grep -E '^[0-9]+$'); do
+            if grep -qa "net.minecraft.server.Main\|devlaunch" /proc/$p/cmdline 2>/dev/null; then
+              jstack -l $p > run/jstack/$p.txt 2>&1 || true
+            fi
           done
-          kill $GPID || true
-          pkill -f runServer || true
+          cp run1.log run/ 2>/dev/null || true
+          wait $GP || true
       - name: Server log
         if: always()
         uses: actions/upload-artifact@v4
@@ -43,6 +45,6 @@ jobs:
           name: server-log
           path: |
             run/logs/
-            run/threads/
-            run/console.log
+            run/jstack/
+            run/run1.log
           if-no-files-found: ignore
