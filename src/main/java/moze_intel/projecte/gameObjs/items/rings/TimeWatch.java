@@ -30,7 +30,6 @@ import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -48,6 +47,8 @@ import net.minecraft.world.level.chunk.LevelChunk.RebindableTickingBlockEntityWr
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.InteractionResult;
+import moze_intel.projecte.utils.ItemHelper;
 
 public class TimeWatch extends PEToggleItem implements IPedestalItem, IItemCharge, IBarHelper {
 
@@ -62,17 +63,17 @@ public class TimeWatch extends PEToggleItem implements IPedestalItem, IItemCharg
 
 	@NotNull
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, @NotNull InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, @NotNull InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (!level.isClientSide) {
 			if (!ProjectEConfig.server.items.enableTimeWatch.get()) {
 				player.sendSystemMessage(PELang.TIME_WATCH_DISABLED.translate());
-				return InteractionResultHolder.fail(stack);
+				return interactionFail(stack);
 			}
 			stack.update(PEDataComponentTypes.TIME_WATCH_MODE.get(), TimeWatchMode.OFF, TimeWatchMode::next);
 			player.sendSystemMessage(PELang.TIME_WATCH_MODE_SWITCH.translate(getTimeName(stack)));
 		}
-		return InteractionResultHolder.success(stack);
+		return interactionSuccess(stack);
 	}
 
 	@Override

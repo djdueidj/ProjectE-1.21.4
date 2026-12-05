@@ -35,7 +35,6 @@ import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
@@ -89,17 +88,17 @@ public class MercurialEye extends ItemMode<MercurialEyeMode> implements IExtraFu
 
 	@NotNull
 	@Override
-	public InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
+	public InteractionResult use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (getMode(stack) == MercurialEyeMode.CREATION) {
 			if (level.isClientSide) {
-				return InteractionResultHolder.success(stack);
+				return interactionSuccess(stack);
 			}
 			//I'm not sure why there has to be a one point offset to the X coordinate here, but it's pretty consistent in testing.
 			Vec3 targVec = PlayerHelper.getLookTarget(player, 2);
 			return ItemHelper.actionResultFromType(formBlocks(stack, player, hand, level, BlockPos.containing(targVec), null), stack);
 		}
-		return InteractionResultHolder.pass(stack);
+		return interactionPass(stack);
 	}
 
 	private void playNoEMCSound(Player player) {

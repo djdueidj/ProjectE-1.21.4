@@ -5,7 +5,6 @@ import java.util.List;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -17,11 +16,36 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import moze_intel.projecte.utils.ItemHelper;
 
 /**
  * Helpers for Inventories, ItemStacks, Items, and the Ore Dictionary Notice: Please try to keep methods tidy and alphabetically ordered. Thanks!
  */
 public final class ItemHelper {
+
+	/**
+	 * 1.21.4 removed {@code InteractionResultHolder}; these helpers keep the old call sites readable by returning the plain result.
+	 */
+	public static InteractionResult interactionSuccess(ItemStack stack) {
+		return InteractionResult.SUCCESS;
+	}
+
+	public static InteractionResult interactionPass(ItemStack stack) {
+		return InteractionResult.PASS;
+	}
+
+	public static InteractionResult interactionConsume(ItemStack stack) {
+		return InteractionResult.CONSUME;
+	}
+
+	public static InteractionResult interactionFail(ItemStack stack) {
+		return InteractionResult.FAIL;
+	}
+
+	public static InteractionResult interactionSidedSuccess(ItemStack stack, boolean isClientSide) {
+		return isClientSide ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
+	}
+
 
 	/**
 	 * Marks the item as unbreakable. 1.21.4 removed {@code Item#damageItem}, so ProjectE's "never wears out" behavior is expressed through the
@@ -35,12 +59,12 @@ public final class ItemHelper {
 	/**
 	 * Gets an ActionResult based on a type
 	 */
-	public static InteractionResultHolder<ItemStack> actionResultFromType(InteractionResult type, ItemStack stack) {
+	public static InteractionResult actionResultFromType(InteractionResult type, ItemStack stack) {
 		return switch (type) {
-			case SUCCESS -> InteractionResultHolder.success(stack);
-			case CONSUME -> InteractionResultHolder.consume(stack);
-			case FAIL -> InteractionResultHolder.fail(stack);
-			default -> InteractionResultHolder.pass(stack);
+			case SUCCESS -> interactionSuccess(stack);
+			case CONSUME -> interactionConsume(stack);
+			case FAIL -> interactionFail(stack);
+			default -> interactionPass(stack);
 		};
 	}
 

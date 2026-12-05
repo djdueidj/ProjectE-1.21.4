@@ -28,7 +28,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
@@ -41,6 +40,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.InteractionResult;
+import moze_intel.projecte.utils.ItemHelper;
 
 public class SWRG extends ItemPE implements IPedestalItem, IProjectileShooter, ICapabilityAware {
 
@@ -96,13 +97,13 @@ public class SWRG extends ItemPE implements IPedestalItem, IProjectileShooter, I
 
 	@NotNull
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, @NotNull InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, @NotNull InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (!level.isClientSide) {
 			SWRGMode oldMode = getMode(stack);
 			changeMode(player, stack, oldMode, oldMode.next());
 		}
-		return InteractionResultHolder.success(stack);
+		return interactionSuccess(stack);
 	}
 
 	private SWRGMode changeMode(Player player, ItemStack stack, SWRGMode oldMode, SWRGMode mode) {

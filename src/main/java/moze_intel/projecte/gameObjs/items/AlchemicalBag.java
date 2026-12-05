@@ -9,7 +9,6 @@ import moze_intel.projecte.gameObjs.registries.PEItems;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -20,6 +19,8 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.InteractionResult;
+import moze_intel.projecte.utils.ItemHelper;
 
 public class AlchemicalBag extends ItemPE {
 
@@ -32,7 +33,7 @@ public class AlchemicalBag extends ItemPE {
 
 	@NotNull
 	@Override
-	public InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
+	public InteractionResult use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
 		if (!level.isClientSide) {
 			player.openMenu(new ContainerProvider(player.getItemInHand(hand), hand), buf -> {
 				buf.writeEnum(hand);
@@ -41,7 +42,7 @@ public class AlchemicalBag extends ItemPE {
 			});
 		}
 
-		return InteractionResultHolder.success(player.getItemInHand(hand));
+		return interactionSuccess(player.getItemInHand(hand));
 	}
 
 	public static ItemStack getFirstBagWithSuctionItem(Player player, NonNullList<ItemStack> inventory) {

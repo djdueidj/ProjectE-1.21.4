@@ -10,7 +10,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
@@ -21,6 +20,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.InteractionResult;
+import moze_intel.projecte.utils.ItemHelper;
 
 public class MindStone extends PEToggleItem implements IPedestalItem {
 
@@ -44,7 +45,7 @@ public class MindStone extends PEToggleItem implements IPedestalItem {
 
 	@NotNull
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, @NotNull InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, @NotNull InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (!level.isClientSide && !stack.getOrDefault(PEDataComponentTypes.ACTIVE.get(), false) && getStoredXP(stack) != 0) {
 			int toAdd = removeStoredXP(stack, TRANSFER_RATE);
@@ -52,7 +53,7 @@ public class MindStone extends PEToggleItem implements IPedestalItem {
 				addXP(player, toAdd);
 			}
 		}
-		return InteractionResultHolder.success(stack);
+		return interactionSuccess(stack);
 	}
 
 	@Override
