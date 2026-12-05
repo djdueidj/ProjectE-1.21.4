@@ -59,7 +59,7 @@ public class AlchemicalBag extends ItemPE {
 				for (int i = 0; i < inv.getSlots(); i++) {
 					ItemStack ring = inv.getStackInSlot(i);
 					if (!ring.isEmpty() && (ring.is(PEItems.BLACK_HOLE_BAND) || ring.is(PEItems.VOID_RING))) {
-						if (ring.getOrDefault(PEDataComponentTypes.ACTIVE, false)) {
+						if (ring.getOrDefault(PEDataComponentTypes.ACTIVE.get(), false)) {
 							return stack;
 						}
 					}

@@ -41,7 +41,7 @@ public interface IItemCharge {
 	 * @return The charge on the stack
 	 */
 	default int getCharge(@NotNull ItemStack stack) {
-		return Mth.clamp(stack.getOrDefault(PEDataComponents.CHARGE, 0), 0, getNumCharges(stack));
+		return Mth.clamp(stack.getOrDefault(PEDataComponents.CHARGE.get(), 0), 0, getNumCharges(stack));
 	}
 
 	/**
@@ -61,13 +61,13 @@ public interface IItemCharge {
 			if (currentCharge > 0) {
 				player.level().playSound(null, player.getX(), player.getY(), player.getZ(), PESounds.UNCHARGE.value(), SoundSource.PLAYERS, 1.0F,
 						0.5F + ((0.5F / (float) numCharges) * currentCharge));
-				stack.set(PEDataComponents.CHARGE, currentCharge - 1);
+				stack.set(PEDataComponents.CHARGE.get(), currentCharge - 1);
 				return true;
 			}
 		} else if (currentCharge < numCharges) {
 			player.level().playSound(null, player.getX(), player.getY(), player.getZ(), PESounds.CHARGE.value(), SoundSource.PLAYERS, 1.0F,
 					0.5F + ((0.5F / (float) numCharges) * currentCharge));
-			stack.set(PEDataComponents.CHARGE, currentCharge + 1);
+			stack.set(PEDataComponents.CHARGE.get(), currentCharge + 1);
 			return true;
 		}
 		return false;

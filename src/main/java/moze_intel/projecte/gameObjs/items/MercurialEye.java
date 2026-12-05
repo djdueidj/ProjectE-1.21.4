@@ -62,8 +62,8 @@ import org.jetbrains.annotations.Nullable;
 public class MercurialEye extends ItemMode<MercurialEyeMode> implements IExtraFunction, ICapabilityAware {
 
 	public MercurialEye(Properties props) {
-		super(props.component(PEDataComponentTypes.MERCURIAL_EYE_MODE, MercurialEyeMode.CREATION)
-						.component(PEDataComponentTypes.EYE_INVENTORY, ItemContainerContents.EMPTY),
+		super(props.component(PEDataComponentTypes.MERCURIAL_EYE_MODE.get(), MercurialEyeMode.CREATION)
+						.component(PEDataComponentTypes.EYE_INVENTORY.get(), ItemContainerContents.EMPTY),
 				4
 		);
 	}

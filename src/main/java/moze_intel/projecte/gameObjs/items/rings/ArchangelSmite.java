@@ -36,7 +36,7 @@ import org.jetbrains.annotations.NotNull;
 public class ArchangelSmite extends PEToggleItem implements IPedestalItem {
 
 	public ArchangelSmite(Properties props) {
-		super(props.component(PEDataComponentTypes.STORED_EMC, 0L));
+		super(props.component(PEDataComponentTypes.STORED_EMC.get(), 0L));
 		NeoForge.EVENT_BUS.addListener(this::emptyLeftClick);
 		NeoForge.EVENT_BUS.addListener(this::leftClickBlock);
 	}

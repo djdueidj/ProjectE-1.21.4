@@ -147,7 +147,7 @@ public class PECore {
 		PEBlockTypes.BLOCK_TYPES.register(modEventBus);
 		PEContainerTypes.CONTAINER_TYPES.register(modEventBus);
 		PECreativeTabs.CREATIVE_TABS.register(modEventBus);
-		PEDataComponentTypes.DATA_COMPONENT_TYPES.register(modEventBus);
+		PEDataComponentTypes.DATA_COMPONENT_TYPES.get().register(modEventBus);
 		PEEntityTypes.ENTITY_TYPES.register(modEventBus);
 		PEItems.ITEMS.register(modEventBus);
 		PENormalizedSimpleStacks.NSS_SERIALIZERS.register(modEventBus);

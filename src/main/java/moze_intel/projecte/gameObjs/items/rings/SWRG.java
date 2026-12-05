@@ -45,9 +45,9 @@ import org.jetbrains.annotations.Nullable;
 public class SWRG extends ItemPE implements IPedestalItem, IProjectileShooter, ICapabilityAware {
 
 	public SWRG(Properties props) {
-		super(props.component(PEDataComponentTypes.SWRG_MODE, SWRGMode.OFF)
-				.component(PEDataComponentTypes.STORED_EMC, 0L)
-				.component(PEDataComponentTypes.UNPROCESSED_EMC, 0.0)
+		super(props.component(PEDataComponentTypes.SWRG_MODE.get(), SWRGMode.OFF)
+				.component(PEDataComponentTypes.STORED_EMC.get(), 0L)
+				.component(PEDataComponentTypes.UNPROCESSED_EMC.get(), 0.0)
 		);
 	}
 
@@ -91,7 +91,7 @@ public class SWRG extends ItemPE implements IPedestalItem, IProjectileShooter, I
 	}
 
 	private SWRGMode getMode(ItemStack stack) {
-		return stack.getOrDefault(PEDataComponentTypes.SWRG_MODE, SWRGMode.OFF);
+		return stack.getOrDefault(PEDataComponentTypes.SWRG_MODE.get(), SWRGMode.OFF);
 	}
 
 	@NotNull
@@ -109,7 +109,7 @@ public class SWRG extends ItemPE implements IPedestalItem, IProjectileShooter, I
 		if (mode == oldMode) {
 			return mode;
 		}
-		stack.set(PEDataComponentTypes.SWRG_MODE, mode);
+		stack.set(PEDataComponentTypes.SWRG_MODE.get(), mode);
 		if (player == null) {
 			//Don't do sounds if the player is null
 			return mode;

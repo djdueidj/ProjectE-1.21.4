@@ -39,7 +39,7 @@ public class RepairTalisman extends ItemPE implements IAlchBagItem, IAlchChestIt
 			(stack, player) -> CAN_REPAIR_ITEM.test(stack, null) && (stack != player.getMainHandItem() || !player.swinging);
 
 	public RepairTalisman(Properties props) {
-		super(props.component(PEDataComponentTypes.COOLDOWN, (byte) 0));
+		super(props.component(PEDataComponentTypes.COOLDOWN.get(), (byte) 0));
 	}
 
 	@Override
@@ -92,12 +92,12 @@ public class RepairTalisman extends ItemPE implements IAlchBagItem, IAlchChestIt
 	}
 
 	private boolean updateInHandler(@NotNull IItemHandler inv, @NotNull ItemStack stack) {
-		byte coolDown = stack.getOrDefault(PEDataComponentTypes.COOLDOWN, (byte) 0);
+		byte coolDown = stack.getOrDefault(PEDataComponentTypes.COOLDOWN.get(), (byte) 0);
 		if (coolDown > 0) {
-			stack.set(PEDataComponentTypes.COOLDOWN, (byte) (coolDown - 1));
+			stack.set(PEDataComponentTypes.COOLDOWN.get(), (byte) (coolDown - 1));
 			return true;
 		} else if (repairAllItems(inv, null, CAN_REPAIR_ITEM)) {
-			stack.set(PEDataComponentTypes.COOLDOWN, (byte) 19);
+			stack.set(PEDataComponentTypes.COOLDOWN.get(), (byte) 19);
 			return true;
 		}
 		return false;
