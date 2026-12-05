@@ -351,7 +351,7 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 		}
 		//Note: We copy the input and fuel so that if anyone attempts to mutate the input from assemble then there is no side effects that occur
 		SingleRecipeInput recipeInput = new SingleRecipeInput(input.copyWithCount(1));
-		Optional<RecipeHolder<SmeltingRecipe>> optionalRecipe = quickCheck.getRecipeFor(recipeInput, level);
+		Optional<RecipeHolder<SmeltingRecipe>> optionalRecipe = quickCheck.getRecipeFor(recipeInput, (ServerLevel) level);
 		if (optionalRecipe.isPresent()) {
 			RecipeHolder<SmeltingRecipe> recipeHolder = optionalRecipe.get();
 			return new RecipeResult(recipeHolder, recipeHolder.value().assemble(recipeInput, level.registryAccess()));

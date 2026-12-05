@@ -12,6 +12,7 @@ import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.server.level.ServerLevel;
 
 public class NovaExplosion extends Explosion {
 
@@ -47,7 +48,7 @@ public class NovaExplosion extends Explosion {
 					particlePositions.add(pos);
 				}
 				// PE: Collect the drops we can, spawn the stuff we can't
-				state.onExplosionHit(this.level, pos, this, (stack, position) -> allDrops.add(stack));
+				state.onExplosionHit((ServerLevel) this.level, pos, this, (stack, position) -> allDrops.add(stack));
 			}
 
 			// PE: Drop all together

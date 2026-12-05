@@ -37,8 +37,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.TippableArrowRenderer;
 import net.minecraft.client.renderer.entity.TntRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.client.renderer.item.ItemPropertyFunction;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.Commands;
@@ -57,6 +55,8 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import moze_intel.projecte.client.model.PEItemRangeProperties;
+import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 
 @Mod(value = PECore.MODID, dist = Dist.CLIENT)
 public class PEClient {
@@ -72,6 +72,7 @@ public class PEClient {
 		modEventBus.addListener(this::registerOverlays);
 		modEventBus.addListener(this::registerRenderers);
 		modEventBus.addListener(this::addLayers);
+		modEventBus.addListener(this::registerItemModelProperties);
 
 		NeoForge.EVENT_BUS.addListener(this::onEntityJoinWorld);
 		NeoForge.EVENT_BUS.addListener(this::registerClientCommands);
@@ -125,18 +126,11 @@ public class PEClient {
 				}
 			});
 		}
+	}
 
-		evt.enqueueWork(() -> {
-			//Property Overrides
-			addPropertyOverrides(ACTIVE_OVERRIDE, (stack, level, entity, seed) -> stack.getOrDefault(PEDataComponentTypes.ACTIVE.get(), false) ? 1F : 0F,
-					PEItems.GEM_OF_ETERNAL_DENSITY, PEItems.VOID_RING, PEItems.ARCANA_RING, PEItems.ARCHANGEL_SMITE, PEItems.BLACK_HOLE_BAND, PEItems.BODY_STONE,
-					PEItems.HARVEST_GODDESS_BAND, PEItems.IGNITION_RING, PEItems.LIFE_STONE, PEItems.MIND_STONE, PEItems.SOUL_STONE, PEItems.WATCH_OF_FLOWING_TIME,
-					PEItems.ZERO_RING);
-			addPropertyOverrides(MODE_OVERRIDE, (stack, level, entity, seed) ->
-					stack.getOrDefault(PEDataComponentTypes.ARCANA_MODE.get(), PEItems.ARCANA_RING.asItem().getDefaultMode()).ordinal(), PEItems.ARCANA_RING);
-			addPropertyOverrides(MODE_OVERRIDE, (stack, level, entity, seed) ->
-					stack.getOrDefault(PEDataComponentTypes.SWRG_MODE.get(), PEItems.ARCANA_RING.asItem().getDefaultMode()).ordinal(), PEItems.SWIFTWOLF_RENDING_GALE);
-		});
+	private void registerItemModelProperties(RegisterRangeSelectItemModelPropertyEvent event) {
+		event.register(ACTIVE_OVERRIDE, PEItemRangeProperties.Active.CODEC);
+		event.register(MODE_OVERRIDE, PEItemRangeProperties.Mode.CODEC);
 	}
 
 	private void registerKeybindings(RegisterKeyMappingsEvent event) {
@@ -174,10 +168,5 @@ public class PEClient {
 		}
 	}
 
-	@SuppressWarnings("deprecation")
-	private static void addPropertyOverrides(ResourceLocation override, ItemPropertyFunction propertyGetter, ItemLike... itemProviders) {
-		for (ItemLike itemProvider : itemProviders) {
-			ItemProperties.register(itemProvider.asItem(), override, propertyGetter);
-		}
-	}
+
 }

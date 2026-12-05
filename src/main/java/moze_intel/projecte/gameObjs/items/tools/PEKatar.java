@@ -46,6 +46,7 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.server.level.ServerLevel;
 
 public class PEKatar extends PETool implements IItemMode<KatarMode>, IExtraFunction, IHasConditionalAttributes {
 
@@ -171,7 +172,7 @@ public class PEKatar extends PETool implements IItemMode<KatarMode>, IExtraFunct
 			if (target.isShearable(player, stack, level, pos)) {
 				if (!level.isClientSide) {
 					for (ItemStack drop : target.onSheared(player, stack, level, pos)) {
-						target.spawnShearedDrop(level, pos, drop);
+						target.spawnShearedDrop((ServerLevel) level, pos, drop);
 					}
 					entity.gameEvent(GameEvent.SHEAR, player);
 				}

@@ -166,7 +166,7 @@ public final class PlayerHelper {
 	}
 
 	public static boolean checkBreakPermission(ServerPlayer player, Level level, BlockPos pos) {
-		return !CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos, level.getBlockState(pos)).isCanceled();
+		return !CommonHooks.fireBlockBreak((ServerLevel) level, player.gameMode.getGameModeForPlayer(), player, pos, level.getBlockState(pos)).isCanceled();
 	}
 
 	public static boolean hasEditPermission(Player player, Level level, BlockPos pos) {
