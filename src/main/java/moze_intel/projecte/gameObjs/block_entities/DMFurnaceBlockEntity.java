@@ -258,13 +258,13 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 
 		if (canSmelt) {
 			if (furnace.litTime == 0) {
-				furnace.litDuration = furnace.litTime = furnace.getItemBurnTime(fuelItem);
+				furnace.litDuration = furnace.litTime = furnace.getItemBurnTime(fuelItem, level);
 				if (furnace.isLit() && !fuelItem.isEmpty()) {
 					ItemStack copy = fuelItem.copy();
 					fuelItem.shrink(1);
 					furnace.fuelInv.onContentsChanged(0);
 					if (fuelItem.isEmpty()) {
-						furnace.fuelInv.setStackInSlot(0, copy.getItem().getCraftingRemainingItem(copy));
+						furnace.fuelInv.setStackInSlot(0, copy.getCraftingRemainingItem());
 					}
 					furnace.markDirty(level, pos, false);
 				}
@@ -398,15 +398,16 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 		return result <= currentSmelted.getMaxStackSize();
 	}
 
-	private int getItemBurnTime(ItemStack stack) {
-		return stack.getBurnTime(RecipeType.SMELTING) * ticksBeforeSmelt / AbstractFurnaceBlockEntity.BURN_TIME_STANDARD * efficiencyBonus;
+	private int getItemBurnTime(ItemStack stack, Level level) {
+		int burnTime = level instanceof ServerLevel serverLevel ? serverLevel.fuelValues().burnDuration(stack) : 0;
+		return burnTime * ticksBeforeSmelt / AbstractFurnaceBlockEntity.BURN_TIME_STANDARD * efficiencyBonus;
 	}
 
 	private int getTotalCookTime(RecipeResult recipeResult) {
 		if (recipeResult.recipeHolder() == null) {
 			return ticksBeforeSmelt;
 		}
-		int cookingTime = recipeResult.recipeHolder().value().getCookingTime();
+		int cookingTime = recipeResult.recipeHolder().value().cookingTime();
 		return Mth.ceil(ticksBeforeSmelt * cookingTime / (float) AbstractFurnaceBlockEntity.BURN_TIME_STANDARD);
 	}
 
@@ -427,7 +428,7 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 		fuelInv.deserializeNBT(registries, tag.getCompound("fuel"));
 		inputInventory.deserializeNBT(registries, tag.getCompound("input"));
 		outputInventory.deserializeNBT(registries, tag.getCompound("output"));
-		litDuration = getItemBurnTime(getFuelItem());
+		litDuration = getItemBurnTime(getFuelItem(), level);
 		//[VanillaCopy] AbstractFurnaceBlockEntity
 		CompoundTag usedRecipes = tag.getCompound("recipes_used");
 		for (String recipeId : usedRecipes.getAllKeys()) {
@@ -489,7 +490,7 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 
 	//[VanillaCopy] AbstractFurnaceBlockEntity
 	public List<RecipeHolder<?>> getRecipesToAwardAndPopExperience(ServerLevel level, Vec3 popVec) {
-		RecipeManager recipeManager = level.getRecipeManager();
+		RecipeAccess recipeManager = level.recipeAccess();
 		List<RecipeHolder<?>> list = new ArrayList<>();
 		for (Iterator<Object2IntMap.Entry<ResourceLocation>> iterator = Object2IntMaps.fastIterator(recipesUsed); iterator.hasNext(); ) {
 			Object2IntMap.Entry<ResourceLocation> entry = iterator.next();

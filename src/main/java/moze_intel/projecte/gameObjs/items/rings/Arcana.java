@@ -83,9 +83,13 @@ public class Arcana extends ItemPE implements IItemMode<ArcanaMode>, IFireProtec
 
 	@NotNull
 	@Override
-	@Deprecated
-	public ItemAttributeModifiers getDefaultAttributeModifiers() {
+	public ItemAttributeModifiers getDefaultAttributeModifiers(@NotNull ItemStack stack) {
 		return this.defaultModifiers.get();
+	}
+
+	@Override
+	public void addAttributes(Multimap<Holder<Attribute>, AttributeModifier> attributes) {
+		attributes.put(NeoForgeMod.CREATIVE_FLIGHT, FLIGHT);
 	}
 
 	@NotNull
@@ -212,7 +216,7 @@ public class Arcana extends ItemPE implements IItemMode<ArcanaMode>, IFireProtec
 		if (action == ItemAbilities.FIRESTARTER_LIGHT && getMode(stack) == ArcanaMode.IGNITION) {
 			return true;
 		}
-		return super.canPerformAction(stack, action);
+		return false;
 	}
 
 	@Override

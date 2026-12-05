@@ -190,10 +190,11 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 		try {
 			//Note: We include the hasContainerItem check in the try catch, as if a mod is handling tags incorrectly
 			// there is a chance their hasContainerItem is checking something about tags, and
-			hasContainerItem = item.hasCraftingRemainingItem(stack);
+			ItemStack remainder = stack.getCraftingRemainingItem();
+			hasContainerItem = !remainder.isEmpty();
 			if (hasContainerItem) {
 				//If this item has a container for the stack, we remove the cost of the container itself
-				ingredientMap.mergeInt(NSSItem.createItem(item.getCraftingRemainingItem()), -1, Constants.INT_SUM);
+				ingredientMap.mergeInt(NSSItem.createItem(remainder), -1, Constants.INT_SUM);
 			}
 		} catch (Exception e) {
 			ResourceLocation itemName = BuiltInRegistries.ITEM.getKey(item);
@@ -226,6 +227,6 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 
 	//Allow overwriting the ingredients list because Smithing recipes don't override it themselves
 	protected Collection<Ingredient> getIngredients(Recipe<?> recipe) {
-		return recipe.getIngredients();
+		return recipe.placementInfo().ingredients();
 	}
 }

@@ -104,6 +104,7 @@ import org.slf4j.Logger;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
+import net.minecraft.core.registries.Registries;
 
 @Mod(PECore.MODID)
 public class PECore {

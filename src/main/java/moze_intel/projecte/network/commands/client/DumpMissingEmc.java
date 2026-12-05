@@ -58,7 +58,6 @@ public class DumpMissingEmc {
 			//Assume unbreakable blocks won't have an EMC value by default
 			case BlockItem blockItem when blockItem.getBlock().defaultDestroyTime() == Block.INDESTRUCTIBLE -> true;
 			case Tome tome when !ProjectEConfig.common.craftableTome.get() -> true;
-			case BundleItem bundleItem when !enabledFeatures.contains(FeatureFlags.BUNDLE) -> true;
 			default -> false;
 		}) {
 			return true;
@@ -88,7 +87,7 @@ public class DumpMissingEmc {
 		Minecraft minecraft = Minecraft.getInstance();
 		//TODO - 1.21.4: Make use of https://github.com/neoforged/NeoForge/pull/1928
 		FeatureFlagSet features = minecraft.getConnection() == null ? FeatureFlags.DEFAULT_FLAGS : minecraft.getConnection().enabledFeatures();
-		CreativeModeTab tab = registryAccess.holderOrThrow(CreativeModeTabs.SEARCH).value();
+		CreativeModeTab tab = registryAccess.lookupOrThrow(Registries.CREATIVE_MODE_TAB).getOrThrow(CreativeModeTabs.SEARCH).value();
 		if (tab.getSearchTabDisplayItems().isEmpty()) {
 			//If the search tab hasn't been initialized yet initialize it
 			boolean hasPermissions = minecraft.options.operatorItemsTab().get();
@@ -125,7 +124,7 @@ public class DumpMissingEmc {
 		}
 		//Check all items in the search tab to see if they have an EMC value (as they may have data component variants declared)
 		for (ItemStack stack : tab.getSearchTabDisplayItems()) {
-			if (!stack.isEmpty() && !stack.isComponentsPatchEmpty()) {
+			if (!stack.isEmpty() && !stack.getComponentsPatch().isEmpty()) {
 				//If the stack is not empty, and it has non defaulted components: see if any of the added variants have EMC
 				ItemInfo itemInfo = ItemInfo.fromStack(stack);
 				if (IEMCProxy.INSTANCE.hasValue(itemInfo)) {

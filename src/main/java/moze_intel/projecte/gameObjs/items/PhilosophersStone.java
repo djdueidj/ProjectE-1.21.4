@@ -62,14 +62,9 @@ public class PhilosophersStone extends ItemMode<PhilosophersStoneMode> implement
 		super(props.component(PEDataComponentTypes.PHILOSOPHERS_STONE_MODE.get(), PhilosophersStoneMode.CUBE), 4);
 	}
 
-	@Override
-	public boolean hasCraftingRemainingItem(@NotNull ItemStack stack) {
-		return true;
-	}
-
 	@NotNull
 	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack stack) {
+	public ItemStack getCraftingRemainder(@NotNull ItemStack stack) {
 		return stack.copy();
 	}
 

@@ -38,12 +38,12 @@ public class GemFeet extends GemArmorBase {
 
 	public GemFeet(Properties props) {
 		super(ArmorType.BOOTS, props.component(PEDataComponentTypes.STEP_ASSIST.get(), STEP_ASSIST_DEFAULT));
-		this.defaultModifiers = Suppliers.memoize(() -> super.getDefaultAttributeModifiers().withModifierAdded(
+		this.defaultModifiers = Suppliers.memoize(() -> super.getDefaultAttributeModifiers(new ItemStack(this)).withModifierAdded(
 				Attributes.MOVEMENT_SPEED,
 				new AttributeModifier(PECore.rl("armor"), 1.0, Operation.ADD_MULTIPLIED_TOTAL),
 				EquipmentSlotGroup.FEET
 		));
-		this.defaultWithStepAssistModifiers = Suppliers.memoize(() -> getDefaultAttributeModifiers().withModifierAdded(
+		this.defaultWithStepAssistModifiers = Suppliers.memoize(() -> getDefaultAttributeModifiers(new ItemStack(this)).withModifierAdded(
 				Attributes.STEP_HEIGHT,
 				new AttributeModifier(PECore.rl("gem_step_assist"), 0.4, Operation.ADD_VALUE),
 				EquipmentSlotGroup.FEET
@@ -52,14 +52,8 @@ public class GemFeet extends GemArmorBase {
 
 	@NotNull
 	@Override
-	public ItemAttributeModifiers getDefaultAttributeModifiers() {
-		return this.defaultModifiers.get();
-	}
-
-	@NotNull
-	@Override
 	public ItemAttributeModifiers getDefaultAttributeModifiers(@NotNull ItemStack stack) {
-		return isStepAssist(stack) ? this.defaultWithStepAssistModifiers.get() : super.getDefaultAttributeModifiers(stack);
+		return isStepAssist(stack) ? this.defaultWithStepAssistModifiers.get() : this.defaultModifiers.get();
 	}
 
 	public static void toggleStepAssist(ItemStack boots, Player player) {
@@ -70,7 +64,7 @@ public class GemFeet extends GemArmorBase {
 
 	private static boolean isJumpPressed(Player player) {
 		if (FMLEnvironment.dist.isClient() && player instanceof LocalPlayer clientPlayer) {
-			return clientPlayer.input.jumping;
+			return clientPlayer.input.keyPresses.jump();
 		}
 		return false;
 	}

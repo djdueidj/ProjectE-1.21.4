@@ -43,6 +43,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.InteractionResult;
 import moze_intel.projecte.utils.ItemHelper;
 import static moze_intel.projecte.utils.ItemHelper.*;
+import net.minecraft.world.entity.EntitySpawnReason;
 
 public class SWRG extends ItemPE implements IPedestalItem, IProjectileShooter, ICapabilityAware {
 
@@ -139,7 +140,7 @@ public class SWRG extends ItemPE implements IPedestalItem, IProjectileShooter, I
 			if (pedestal.getActivityCooldown() <= 0) {
 				for (Mob living : level.getEntitiesOfClass(Mob.class, pedestal.getEffectBounds(),
 						ent -> !ent.isSpectator() && (!(ent instanceof TamableAnimal tamableAnimal) || !tamableAnimal.isTame()))) {
-					LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
+					LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
 					if (lightning != null) {
 						lightning.moveTo(living.position());
 						level.addFreshEntity(lightning);

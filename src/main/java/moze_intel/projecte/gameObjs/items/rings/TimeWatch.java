@@ -85,7 +85,7 @@ public class TimeWatch extends PEToggleItem implements IPedestalItem, IItemCharg
 			return;
 		}
 		TimeWatchMode timeControl = stack.getOrDefault(PEDataComponentTypes.TIME_WATCH_MODE.get(), TimeWatchMode.OFF);
-		if (timeControl != TimeWatchMode.OFF && !level.isClientSide && level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) {
+		if (timeControl != TimeWatchMode.OFF && !level.isClientSide && level.getServer().getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) {
 			ServerLevel serverWorld = (ServerLevel) level;
 			long scaledCharge = 4L * (getCharge(stack) + 1);
 			if (timeControl == TimeWatchMode.REWIND) {//rewind

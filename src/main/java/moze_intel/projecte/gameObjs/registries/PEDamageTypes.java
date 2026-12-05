@@ -53,7 +53,7 @@ public class PEDamageTypes {
 		}
 
 		public DamageSource source(RegistryAccess registryAccess, @Nullable LivingEntity entity) {
-			Reference<DamageType> damageTypeReference = registryAccess.lookupOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(key());
+			Reference<DamageType> damageTypeReference = registryAccess.lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(key());
 			return new DamageSource(damageTypeReference, entity);
 		}
 	}
