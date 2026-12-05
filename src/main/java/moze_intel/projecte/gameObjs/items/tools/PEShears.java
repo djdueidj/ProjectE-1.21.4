@@ -36,9 +36,9 @@ public class PEShears extends ShearsItem implements IItemCharge, IBarHelper {
 		super(ItemHelper.unbreakable(props).component(PEDataComponentTypes.CHARGE.get(), 0)
 						.component(PEDataComponentTypes.STORED_EMC.get(), 0L)
 						.component(DataComponents.TOOL, new Tool(List.of(
-								Tool.Rule.minesAndDrops(PETags.Blocks.MINEABLE_WITH_PE_SHEARS, matterType.getSpeed()),
-								Tool.Rule.overrideSpeed(BlockTags.LEAVES, 15.0F),
-								Tool.Rule.overrideSpeed(BlockTags.WOOL, 5.0F),
+								Tool.Rule.minesAndDrops(ItemHelper.blockTag(PETags.Blocks.MINEABLE_WITH_PE_SHEARS), matterType.getSpeed()),
+								Tool.Rule.overrideSpeed(ItemHelper.blockTag(BlockTags.LEAVES), 15.0F),
+								Tool.Rule.overrideSpeed(ItemHelper.blockTag(BlockTags.WOOL), 5.0F),
 								Tool.Rule.overrideSpeed(List.of(Blocks.VINE, Blocks.GLOW_LICHEN), 2.0F)
 						), 1.0F, 1))
 		);

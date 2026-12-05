@@ -16,6 +16,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.crafting.PlacementInfo;
 
 public class RecipesCovalenceRepair extends CustomRecipe {
 
@@ -64,14 +65,15 @@ public class RecipesCovalenceRepair extends CustomRecipe {
 		return output;
 	}
 
+	@NotNull
 	@Override
-	public boolean canCraftInDimensions(int width, int height) {
-		return width > 1 || height > 1;
+	public PlacementInfo placementInfo() {
+		return PlacementInfo.NOT_PLACEABLE;
 	}
 
 	@NotNull
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends CustomRecipe> getSerializer() {
 		return PERecipeSerializers.COVALENCE_REPAIR.get();
 	}
 

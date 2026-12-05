@@ -22,6 +22,7 @@ import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.item.crafting.PlacementInfo;
 
 public class PhiloStoneSmeltingRecipe extends CustomRecipe {
 
@@ -38,7 +39,7 @@ public class PhiloStoneSmeltingRecipe extends CustomRecipe {
 	@NotNull
 	@Override
 	public ItemStack assemble(@NotNull CraftingInput inv, @NotNull HolderLookup.Provider registryAccess) {
-		Set<RecipeHolder<SmeltingRecipe>> matchingRecipes = getMatchingRecipes(inv, ServerLifecycleHooks.getCurrentServer().overworld());
+		Set<RecipeHolder<SmeltingRecipe>> matchingRecipes = getMatchingRecipes(inv, ServerLifecycleHooks.getCurrentServer().getLevel(Level.OVERWORLD));
 		if (matchingRecipes.isEmpty()) {
 			return ItemStack.EMPTY;
 		}
@@ -113,14 +114,15 @@ public class PhiloStoneSmeltingRecipe extends CustomRecipe {
 		return Collections.emptySet();
 	}
 
+	@NotNull
 	@Override
-	public boolean canCraftInDimensions(int width, int height) {
-		return width * height >= 9;
+	public PlacementInfo placementInfo() {
+		return PlacementInfo.NOT_PLACEABLE;
 	}
 
 	@NotNull
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends CustomRecipe> getSerializer() {
 		return PERecipeSerializers.PHILO_STONE_SMELTING.get();
 	}
 }

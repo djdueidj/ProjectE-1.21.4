@@ -10,16 +10,27 @@ import moze_intel.projecte.utils.Constants;
 import moze_intel.projecte.utils.EMCHelper;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.ShulkerBoxColoring;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.TransmuteRecipe;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 
 @RecipeTypeMapper
-public class ShulkerRecoloringMapper extends SpecialRecipeMapper<ShulkerBoxColoring> {
+public class ShulkerRecoloringMapper extends SpecialRecipeMapper<TransmuteRecipe> {
 
 	@Override
-	protected Class<ShulkerBoxColoring> getRecipeClass() {
-		return ShulkerBoxColoring.class;
+	protected Class<TransmuteRecipe> getRecipeClass() {
+		return TransmuteRecipe.class;
+	}
+
+	@Override
+	protected boolean matches(RecipeHolder<?> recipeHolder) {
+		if (recipeHolder.value() instanceof TransmuteRecipe recipe) {
+			return recipe.result.value() instanceof BlockItem blockItem && blockItem.getBlock() instanceof ShulkerBoxBlock;
+		}
+		return false;
 	}
 
 	@Override
@@ -28,7 +39,7 @@ public class ShulkerRecoloringMapper extends SpecialRecipeMapper<ShulkerBoxColor
 		for (DyeColor color : Constants.COLORS) {
 			mapper.addConversion(1, NSSItem.createItem(ShulkerBoxBlock.getBlockByColor(color)), EMCHelper.intMapOf(
 					nssShulker, 1,
-					NSSItem.createTag(color.getTag()), 1
+					NSSItem.createItem(DyeItem.byColor(color)), 1
 			));
 		}
 		return true;

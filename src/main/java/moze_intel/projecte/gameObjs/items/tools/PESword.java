@@ -38,8 +38,8 @@ public class PESword extends SwordItem implements IExtraFunction, IItemCharge, I
 		super(matterType.asToolMaterial(), damage, -2.4F, ItemHelper.unbreakable(props)
 				.component(DataComponents.TOOL, new Tool(List.of(
 						Tool.Rule.deniesDrops(matterType.getIncorrectBlocksForDrops()),
-						Tool.Rule.minesAndDrops(PETags.Blocks.MINEABLE_WITH_PE_SWORD, matterType.getSpeed()),
-						Tool.Rule.overrideSpeed(BlockTags.SWORD_EFFICIENT, 1.5F)
+						Tool.Rule.minesAndDrops(ItemHelper.blockTag(PETags.Blocks.MINEABLE_WITH_PE_SWORD), matterType.getSpeed()),
+						Tool.Rule.overrideSpeed(ItemHelper.blockTag(BlockTags.SWORD_EFFICIENT), 1.5F)
 				), 1.0F, 2))
 				.component(PEDataComponentTypes.CHARGE.get(), 0)
 				.component(PEDataComponentTypes.STORED_EMC.get(), 0L)
