@@ -549,7 +549,8 @@ public final class WorldHelper {
 			AGE_PROPERTIES.put(block, ageProperty);
 		}
 		//If the block doesn't have an age property, or it is at the max age. Allow harvesting
-		return ageProperty == null || state.getValue(ageProperty) == ageProperty.max;
+		return ageProperty == null || state.getValue(ageProperty).intValue() == ageProperty.getPossibleValues().stream()
+				.mapToInt(Integer::intValue).max().orElse(Integer.MAX_VALUE);
 	}
 
 	/**
@@ -632,9 +633,11 @@ public final class WorldHelper {
 			TargetInfo targetInfo = frontier.poll();
 			BlockPos pos = targetInfo.pos();
 			BlockState state = targetInfo.state();
-			if (state.onDestroyedByPlayer(level, pos, player, true, level.getFluidState(pos))) {
+			if (!state.isAir()) {
 				Block block = state.getBlock();
+				block.playerWillDestroy(level, pos, state, player);
 				block.destroy(level, pos, state);
+				level.removeBlock(pos, false);
 				player.awardStat(Stats.BLOCK_MINED.get(block));
 				currentDrops.addAll(Block.getDrops(state, (ServerLevel) level, pos, targetInfo.blockEntity(), player, stack));
 				if (++numMined >= Constants.MAX_VEIN_SIZE) {

@@ -304,6 +304,7 @@ public class PECore {
 				return CompletableFuture.runAsync(() -> emcUpdateResourceManager = new EmcUpdateData(event.getServerResources(), event.getRegistryAccess(), manager), gameExecutor);
 			}
 		});
+		WorldTransmutationManager.INSTANCE.setReloadContext(event.getRegistryAccess(), event.getConditionContext());
 		event.addListener(PECore.rl("world_transmutation"), WorldTransmutationManager.INSTANCE);
 	}
 

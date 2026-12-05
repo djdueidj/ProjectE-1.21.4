@@ -35,12 +35,26 @@ import net.neoforged.neoforge.common.conditions.WithConditions;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import com.google.gson.JsonParser;
+import java.io.Reader;
+import java.util.HashMap;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
+import net.minecraft.server.packs.resources.Resource;
+import net.neoforged.neoforge.common.conditions.ConditionalOps;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import com.mojang.serialization.JsonOps;
 
-public class WorldTransmutationManager extends SimpleJsonResourceReloadListener {
+public class WorldTransmutationManager implements PreparableReloadListener {
 
-	//Copy of gson settings from RecipeManager's gson instance
-	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 	public static final WorldTransmutationManager INSTANCE = new WorldTransmutationManager();
+	private static final String DIRECTORY = "pe_world_transmutations";
+
+	@Nullable
+	private RegistryAccess registryAccess;
+	private ICondition.IContext conditionContext = ICondition.IContext.EMPTY;
 	//Note: Assume we will only have one element for it, but allow it to grow if need be
 	private static final Function<Block, SequencedSet<IWorldTransmutation>> SET_BUILDER = origin -> new LinkedHashSet<>(1);
 
@@ -49,7 +63,12 @@ public class WorldTransmutationManager extends SimpleJsonResourceReloadListener 
 	private Reference2ObjectMap<Block, SequencedSet<IWorldTransmutation>> modifiedEntries = null;
 
 	private WorldTransmutationManager() {
-		super(GSON, "pe_world_transmutations");
+	}
+
+	@ApiStatus.Internal
+	public void setReloadContext(@NotNull RegistryAccess registryAccess, @NotNull ICondition.IContext conditionContext) {
+		this.registryAccess = registryAccess;
+		this.conditionContext = conditionContext;
 	}
 
 	public static SyncWorldTransmutations getSyncPacket() {
@@ -62,10 +81,35 @@ public class WorldTransmutationManager extends SimpleJsonResourceReloadListener 
 		this.modifiedEntries = null;
 	}
 
+	@NotNull
 	@Override
-	protected void apply(@NotNull Map<ResourceLocation, JsonElement> object, @NotNull ResourceManager resourceManager, @NotNull ProfilerFiller profiler) {
+	public CompletableFuture<Void> reload(@NotNull PreparationBarrier barrier, @NotNull ResourceManager resourceManager, @NotNull Executor backgroundExecutor,
+			@NotNull Executor gameExecutor) {
+		return CompletableFuture.supplyAsync(() -> readFiles(resourceManager), backgroundExecutor)
+				.thenCompose(barrier::wait)
+				.thenAcceptAsync(this::apply, gameExecutor);
+	}
+
+	private Map<ResourceLocation, JsonElement> readFiles(@NotNull ResourceManager resourceManager) {
+		Map<ResourceLocation, JsonElement> files = new HashMap<>();
+		for (Entry<ResourceLocation, Resource> entry : resourceManager.listResources(DIRECTORY, path -> path.getPath().endsWith(".json")).entrySet()) {
+			ResourceLocation file = entry.getKey();
+			String path = file.getPath();
+			ResourceLocation id = ResourceLocation.fromNamespaceAndPath(file.getNamespace(),
+					path.substring(DIRECTORY.length() + 1, path.length() - ".json".length()));
+			try (Reader reader = entry.getValue().openAsReader()) {
+				files.put(id, JsonParser.parseReader(reader));
+			} catch (Exception e) {
+				PECore.LOGGER.error("Couldn't read world transmutation file {} from pack {}", id, entry.getValue().sourcePackId(), e);
+			}
+		}
+		return files;
+	}
+
+	private void apply(@NotNull Map<ResourceLocation, JsonElement> object) {
+		RegistryAccess access = Objects.requireNonNull(registryAccess, "World transmutations reloaded before their context was set");
 		//Ensure we are interacting with the condition context
-		RegistryOps<JsonElement> registryOps = makeConditionalOps();
+		RegistryOps<JsonElement> registryOps = new ConditionalOps<>(RegistryOps.create(JsonOps.INSTANCE, access), conditionContext);
 		Reference2ObjectMap<Block, SequencedSet<IWorldTransmutation>> builder = new Reference2ObjectLinkedOpenHashMap<>();
 
 		// Find all data/<domain>/pe_world_transmutations/foo/bar.json

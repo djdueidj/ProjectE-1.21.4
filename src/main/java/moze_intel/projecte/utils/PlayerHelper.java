@@ -68,42 +68,19 @@ public final class PlayerHelper {
 		if (state.getBlock() instanceof SignBlock && level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
 			oldSign = sign;
 		}
-		level.captureBlockSnapshots = true;
-		level.setBlockAndUpdate(pos, state);
-		level.captureBlockSnapshots = false;
-
-		@SuppressWarnings("unchecked")
-		List<BlockSnapshot> blockSnapshots = (List<BlockSnapshot>) level.capturedBlockSnapshots.clone();
-		level.capturedBlockSnapshots.clear();
-
-		boolean eventResult = false;
-		if (blockSnapshots.size() > 1) {
-			eventResult = NeoForge.EVENT_BUS.post(new EntityMultiPlaceEvent(blockSnapshots, Blocks.AIR.defaultBlockState(), player)).isCanceled();
-		} else if (blockSnapshots.size() == 1) {
-			eventResult = NeoForge.EVENT_BUS.post(new BlockEvent.EntityPlaceEvent(blockSnapshots.getFirst(), Blocks.AIR.defaultBlockState(), player)).isCanceled();
+		int placedFlags = Block.UPDATE_ALL;
+		BlockSnapshot snapshot = BlockSnapshot.create(level.dimension(), level, pos);
+		if (!level.setBlock(pos, state, placedFlags)) {
+			return false;
 		}
-
-		if (eventResult) {
-			level.restoringBlockSnapshots = true;
-			for (BlockSnapshot snapshot : blockSnapshots.reversed()) {
-				snapshot.restore(snapshot.getFlags() | Block.UPDATE_CLIENTS);
-			}
-			level.restoringBlockSnapshots = false;
-		} else {
-			//Place all the blocks into the world and sync them to the client
-			for (BlockSnapshot snap : blockSnapshots) {
-				BlockState oldBlock = snap.getState();
-				BlockPos snapPos = snap.getPos();
-				BlockState newBlock = level.getBlockState(snapPos);
-				newBlock.onPlace(level, snapPos, oldBlock, false);
-				level.markAndNotifyBlock(snapPos, level.getChunkAt(snapPos), oldBlock, newBlock, snap.getFlags(), Block.UPDATE_LIMIT);
-				if (oldSign != null && snapPos.equals(pos) && newBlock.hasBlockEntity()) {
-					WorldHelper.copySignData(level, pos, oldSign);
-				}
-			}
+		if (NeoForge.EVENT_BUS.post(new BlockEvent.EntityPlaceEvent(snapshot, Blocks.AIR.defaultBlockState(), player)).isCanceled()) {
+			snapshot.restore();
+			return false;
 		}
-		level.capturedBlockSnapshots.clear();
-		return !eventResult;
+		if (oldSign != null && level.getBlockEntity(pos) instanceof SignBlockEntity newSign) {
+			WorldHelper.copySignData(level, pos, oldSign);
+		}
+		return true;
 	}
 
 	public static boolean checkedReplaceBlock(ServerPlayer player, Level level, BlockPos pos, BlockState state) {
@@ -166,11 +143,11 @@ public final class PlayerHelper {
 	}
 
 	public static boolean checkBreakPermission(ServerPlayer player, Level level, BlockPos pos) {
-		return !CommonHooks.fireBlockBreak((ServerLevel) level, player.gameMode.getGameModeForPlayer(), player, pos, level.getBlockState(pos)).isCanceled();
+		return !CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos, level.getBlockState(pos)).isCanceled();
 	}
 
 	public static boolean hasEditPermission(Player player, Level level, BlockPos pos) {
-		if (!player.mayInteract(level, pos)) {
+		if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer && !serverPlayer.mayInteract(serverLevel, pos)) {
 			return false;
 		}
 		for (Direction e : Constants.DIRECTIONS) {
@@ -211,14 +188,15 @@ public final class PlayerHelper {
 
 	public static boolean checkCooldown(Player player, Item item, IntSupplier cooldownSupplier) {
 		ItemCooldowns cooldowns = player.getCooldowns();
-		if (cooldowns.isOnCooldown(item)) {
+		ItemStack stack = item.getDefaultInstance();
+		if (cooldowns.isOnCooldown(stack)) {
 			return false;
 		}
 		int cooldown = cooldownSupplier.getAsInt();
 		if (cooldown == -1) {
 			return false;
 		} else if (cooldown > 0) {
-			cooldowns.addCooldown(item, cooldown);
+			cooldowns.addCooldown(stack, cooldown);
 		}
 		return true;
 	}
