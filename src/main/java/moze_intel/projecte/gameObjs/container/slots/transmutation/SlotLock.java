@@ -34,7 +34,7 @@ public class SlotLock extends InventoryContainerSlot {
 		//Decrease the size of the stack
 		if (!stack.isEmpty() && inv.isServer()) {
 			//Sync the change to the client
-			inv.syncChangedSlots(IntList.of(getSlotIndex()), TargetUpdateType.ALL);
+			inv.syncChangedSlots(IntList.of(getContainerSlot()), TargetUpdateType.ALL);
 		}
 		return stack;
 	}
@@ -50,7 +50,7 @@ public class SlotLock extends InventoryContainerSlot {
 		super.set(stack);
 		if (inv.isServer()) {
 			if (stack.isEmpty()) {
-				inv.syncChangedSlots(IntList.of(getSlotIndex()), TargetUpdateType.ALL);
+				inv.syncChangedSlots(IntList.of(getContainerSlot()), TargetUpdateType.ALL);
 			} else {
 				if (IEMCProxy.INSTANCE.hasValue(stack)) {
 					inv.handleKnowledge(stack);
@@ -59,15 +59,15 @@ public class SlotLock extends InventoryContainerSlot {
 				if (emcHolder != null) {
 					long actualExtracted = emcHolder.extractEmc(stack, emcHolder.getStoredEmc(stack), EmcAction.EXECUTE);
 					if (actualExtracted > 0) {
-						inv.syncChangedSlots(IntList.of(getSlotIndex()), TargetUpdateType.NONE);
+						inv.syncChangedSlots(IntList.of(getContainerSlot()), TargetUpdateType.NONE);
 						inv.addEmc(BigInteger.valueOf(actualExtracted));
 					} else {
 						//If we didn't move any EMC into the inventory we still need to sync the fact the slot changed so to update targets
-						inv.syncChangedSlots(IntList.of(getSlotIndex()), TargetUpdateType.ALL);
+						inv.syncChangedSlots(IntList.of(getContainerSlot()), TargetUpdateType.ALL);
 					}
 				} else {
 					//If there is no capability we still need to sync the change
-					inv.syncChangedSlots(IntList.of(getSlotIndex()), TargetUpdateType.ALL);
+					inv.syncChangedSlots(IntList.of(getContainerSlot()), TargetUpdateType.ALL);
 				}
 			}
 		}

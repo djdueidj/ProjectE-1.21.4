@@ -34,6 +34,8 @@ import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtension
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.renderer.RenderType;
 
 public class TransmutationRenderingOverlay implements LayeredDraw.Layer {
 
@@ -57,7 +59,9 @@ public class TransmutationRenderingOverlay implements LayeredDraw.Layer {
 				float blue = (color & 0xFF) / 255.0F;
 				float alpha = (color >> 24 & 0xFF) / 255.0F;
 				TextureAtlasSprite sprite = mc.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(properties.getStillTexture());
-				graphics.blit(1, 1, 0, 16, 16, sprite, red, green, blue, alpha);
+				RenderSystem.setShaderColor(red, green, blue, alpha);
+				graphics.blitSprite(RenderType::guiTextured, sprite, 1, 1, 16, 16);
+				RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 			} else {
 				//Just render it normally instead of with the given model as some block's don't render properly then as an item
 				// for example glass panes

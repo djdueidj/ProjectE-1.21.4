@@ -29,6 +29,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.world.InteractionResult;
 import moze_intel.projecte.utils.ItemHelper;
+import static moze_intel.projecte.utils.ItemHelper.*;
 
 public class Zero extends PEToggleItem implements IPedestalItem, IItemCharge, IBarHelper, ICapabilityAware {
 

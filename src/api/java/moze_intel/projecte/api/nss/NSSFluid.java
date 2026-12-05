@@ -65,7 +65,7 @@ public final class NSSFluid extends AbstractDataComponentHolderNSSTag<Fluid> {
 	 */
 	@NotNull
 	public static NSSFluid createFluid(@NotNull Holder<Fluid> fluidHolder, @NotNull DataComponentPatch componentsPatch) {
-		ResourceKey<Fluid> key = fluidHolder.getKey();
+		ResourceKey<Fluid> key = fluidHolder.unwrapKey().orElseThrow();
 		if (key == null) {
 			if (!fluidHolder.isBound()) {
 				throw new IllegalArgumentException("Can't make an NSSFluid with an unbound direct holder");

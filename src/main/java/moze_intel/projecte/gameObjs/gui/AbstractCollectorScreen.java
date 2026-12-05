@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.client.renderer.RenderType;
 
 public abstract class AbstractCollectorScreen<T extends CollectorMK1Container> extends PEContainerScreen<T> {
 
@@ -39,22 +40,22 @@ public abstract class AbstractCollectorScreen<T extends CollectorMK1Container> e
 
 	@Override
 	protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int x, int y) {
-		graphics.blit(getTexture(), leftPos, topPos, 0, 0, imageWidth, imageHeight);
+		graphics.blit(RenderType::guiTextured, getTexture(), leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
 		//Light Level. Max is 12
 		int progress = (int) (menu.sunLevel.get() * 12.0 / 16);
-		graphics.blit(getTexture(), leftPos + 126 + getBonusXShift(), topPos + 49 - progress, 177 + getTextureBonusXShift(), 13 - progress, 12, progress);
+		graphics.blit(RenderType::guiTextured, getTexture(), leftPos + 126 + getBonusXShift(), topPos + 49 - progress, 177 + getTextureBonusXShift(), 13 - progress, 12, progress, 256, 256);
 
 		//EMC storage. Max is 48
-		graphics.blit(getTexture(), leftPos + 64 + getBonusXShift(), topPos + 18, 0, 166, (int) ((double) menu.emc.get() / menu.collector.getMaximumEmc() * 48), 10);
+		graphics.blit(RenderType::guiTextured, getTexture(), leftPos + 64 + getBonusXShift(), topPos + 18, 0, 166, (int) ((double) menu.emc.get() / menu.collector.getMaximumEmc() * 48), 10, 256, 256);
 
 		//Klein Star Charge Progress. Max is 48
 		progress = (int) (menu.getKleinChargeProgress() * 48);
-		graphics.blit(getTexture(), leftPos + 64 + getBonusXShift(), topPos + 58, 0, 166, progress, 10);
+		graphics.blit(RenderType::guiTextured, getTexture(), leftPos + 64 + getBonusXShift(), topPos + 58, 0, 166, progress, 10, 256, 256);
 
 		//Fuel Progress. Max is 24.
 		progress = (int) (menu.getFuelProgress() * 24);
-		graphics.blit(getTexture(), leftPos + 138 + getBonusXShift(), topPos + 55 - progress, 176 + getTextureBonusXShift(), 38 - progress, 10, progress + 1);
+		graphics.blit(RenderType::guiTextured, getTexture(), leftPos + 138 + getBonusXShift(), topPos + 55 - progress, 176 + getTextureBonusXShift(), 38 - progress, 10, progress + 1, 256, 256);
 	}
 
 	public static class MK1 extends AbstractCollectorScreen<CollectorMK1Container> {

@@ -50,6 +50,7 @@ import org.jetbrains.annotations.NotNull;
 import net.minecraft.world.InteractionResult;
 import moze_intel.projecte.utils.ItemHelper;
 import moze_intel.projecte.utils.PlayerHelper;
+import static moze_intel.projecte.utils.ItemHelper.*;
 
 public class TimeWatch extends PEToggleItem implements IPedestalItem, IItemCharge, IBarHelper {
 

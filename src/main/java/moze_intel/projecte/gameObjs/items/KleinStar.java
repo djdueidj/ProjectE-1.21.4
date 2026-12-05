@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Range;
 import net.minecraft.world.InteractionResult;
 import moze_intel.projecte.utils.ItemHelper;
+import static moze_intel.projecte.utils.ItemHelper.*;
 
 public class KleinStar extends ItemPE implements IItemEmcHolder, IBarHelper, ICapabilityAware {
 

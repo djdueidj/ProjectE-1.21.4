@@ -3,6 +3,7 @@ package moze_intel.projecte.integration.recipe_viewer;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.SequencedSet;
 import java.util.Set;
 import moze_intel.projecte.api.world_transmutation.IWorldTransmutation;
@@ -20,8 +21,8 @@ public class RecipeViewerHelper {
 	}
 
 	public static String stripForSynthetic(Holder<?> holder) {
-		ResourceKey<?> key = holder.getKey();
-		return key == null ? "unregistered" : key.location().toString().replace(':', '_');
+		Optional<? extends ResourceKey<?>> key = holder.unwrapKey();
+		return key.map(k -> k.location().toString().replace(':', '_')).orElse("unregistered");
 	}
 
 	public static Set<WorldTransmuteEntry> getAllTransmutations() {

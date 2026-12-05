@@ -48,12 +48,12 @@ public class TextComponentUtil {
 				case ClickEvent event -> cachedStyle = cachedStyle.withClickEvent(event);
 				case HoverEvent event -> cachedStyle = cachedStyle.withHoverEvent(event);
 				case Block block -> current = block.getName().copy();
-				case Item item -> current = item.getDescription().copy();
+				case Item item -> current = item.getName().copy();
 				case ItemStack stack -> current = stack.getHoverName().copy();
 				case FluidStack stack -> current = stack.getHoverName().copy();
 				case Fluid fluid -> current = fluid.getFluidType().getDescription().copy();
 				case EntityType<?> entityType -> current = entityType.getDescription().copy();
-				case Level level -> current = level.getDescription().copy();
+				case Level level -> current = Component.translatable(level.dimension().location().toLanguageKey("dimension")).copy();
 				//Fallback to a generic replacement
 				// this handles strings, numbers, and any type we don't necessarily know about
 				default -> current = getString(component.toString());
@@ -119,7 +119,7 @@ public class TextComponentUtil {
 			} else if (component instanceof Block block) {
 				current = block.getName().copy();
 			} else if (component instanceof Item item) {
-				current = item.getDescription().copy();
+				current = item.getName().copy();
 			} else if (component instanceof ItemStack stack) {
 				current = stack.getHoverName().copy();
 			} else if (component instanceof FluidStack stack) {
@@ -129,7 +129,7 @@ public class TextComponentUtil {
 			} else if (component instanceof EntityType<?> entityType) {
 				current = entityType.getDescription().copy();
 			} else if (component instanceof Level level) {
-				current = level.getDescription().copy();
+				current = Component.translatable(level.dimension().location().toLanguageKey("dimension")).copy();
 			}
 			//Formatting
 			else if (component instanceof TextColor color && cachedStyle.getColor() == null) {

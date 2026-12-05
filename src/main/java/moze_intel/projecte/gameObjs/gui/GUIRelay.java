@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.client.renderer.RenderType;
 
 public class GUIRelay<CONTAINER extends RelayMK1Container> extends PEContainerScreen<CONTAINER> {
 
@@ -43,19 +44,19 @@ public class GUIRelay<CONTAINER extends RelayMK1Container> extends PEContainerSc
 
 	@Override
 	protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int x, int y) {
-		graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+		graphics.blit(RenderType::guiTextured, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
 		//Emc bar progress
 		int progress = (int) ((double) menu.emc.get() / menu.relay.getMaximumEmc() * CondenserContainer.MAX_PROGRESS);
-		graphics.blit(texture, leftPos + emcBarShift, topPos + 6, 30, vOffset, progress, 10);
+		graphics.blit(RenderType::guiTextured, texture, leftPos + emcBarShift, topPos + 6, 30, vOffset, progress, 10, 256, 256);
 
 		//Klein start bar progress. Max is 30.
 		progress = (int) (menu.getKleinChargeProgress() * 30);
-		graphics.blit(texture, leftPos + 116 + shiftX, topPos + 67 + shiftY, 0, vOffset, progress, 10);
+		graphics.blit(RenderType::guiTextured, texture, leftPos + 116 + shiftX, topPos + 67 + shiftY, 0, vOffset, progress, 10, 256, 256);
 
 		//Burn Slot bar progress. Max is 30.
 		progress = (int) (menu.getInputBurnProgress() * 30);
-		graphics.blit(texture, leftPos + 64 + shiftX, topPos + 67 + shiftY, 0, vOffset, progress, 10);
+		graphics.blit(RenderType::guiTextured, texture, leftPos + 64 + shiftX, topPos + 67 + shiftY, 0, vOffset, progress, 10, 256, 256);
 	}
 
 	public static class GUIRelayMK1 extends GUIRelay<RelayMK1Container> {

@@ -73,7 +73,7 @@ public class TransmutationOffline {
 					CompoundTag knowledgeData = attachmentData.getCompound(PEAttachmentTypes.KNOWLEDGE.getId().toString());
 					RegistryOps<Tag> serializationContext = server.registryAccess().createSerializationContext(NbtOps.INSTANCE);
 					DataResult<KnowledgeAttachment> result = KnowledgeAttachment.CODEC.parse(serializationContext, knowledgeData);
-					if (result.isSuccess()) {
+					if (result.result().isPresent()) {
 						cachedKnowledgeProviders.put(playerUUID, immutableView(result.getOrThrow()));
 						PECore.debugLog("Caching offline data for UUID: {}", playerUUID);
 						return true;

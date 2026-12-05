@@ -16,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
 import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.renderer.RenderType;
 
 public class GUITransmutation extends PEContainerScreen<TransmutationContainer> {
 
@@ -78,7 +79,7 @@ public class GUITransmutation extends PEContainerScreen<TransmutationContainer> 
 
 	@Override
 	protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
-		graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+		graphics.blit(RenderType::guiTextured, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 		this.textBoxFilter.render(graphics, mouseX, mouseY, partialTicks);
 	}
 

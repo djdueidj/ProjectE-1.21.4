@@ -21,6 +21,7 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.world.InteractionResult;
 import moze_intel.projecte.utils.ItemHelper;
+import static moze_intel.projecte.utils.ItemHelper.*;
 
 public class AlchemicalBag extends ItemPE {
 

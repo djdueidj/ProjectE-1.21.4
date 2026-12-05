@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.client.renderer.RenderType;
 
 public abstract class AbstractCondenserScreen<T extends CondenserContainer> extends PEContainerScreen<T> {
 
@@ -30,10 +31,10 @@ public abstract class AbstractCondenserScreen<T extends CondenserContainer> exte
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 		RenderSystem.setShaderTexture(0, getTexture());
 
-		graphics.blit(getTexture(), leftPos, topPos, 0, 0, imageWidth, imageHeight);
+		graphics.blit(RenderType::guiTextured, getTexture(), leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
 		int progress = menu.getProgressScaled();
-		graphics.blit(getTexture(), leftPos + 33, topPos + 10, 0, 235, progress, 10);
+		graphics.blit(RenderType::guiTextured, getTexture(), leftPos + 33, topPos + 10, 0, 235, progress, 10, 256, 256);
 	}
 
 	@Override

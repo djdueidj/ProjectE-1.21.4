@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.world.InteractionResult;
 import moze_intel.projecte.utils.ItemHelper;
+import static moze_intel.projecte.utils.ItemHelper.*;
 
 public class HyperkineticLens extends ItemPE implements IProjectileShooter, IItemCharge, IBarHelper {
 

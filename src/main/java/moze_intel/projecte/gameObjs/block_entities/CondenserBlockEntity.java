@@ -240,7 +240,7 @@ public class CondenserBlockEntity extends EmcChestBlockEntity {
 		tag.put("input", inputInventory.serializeNBT(registries));
 		if (lockInfo != null) {
 			DataResult<Tag> result = ItemInfo.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), lockInfo);
-			if (result.isSuccess()) {
+			if (result.result().isPresent()) {
 				tag.put("lock", result.getOrThrow());
 			}
 		}

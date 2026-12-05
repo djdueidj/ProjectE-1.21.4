@@ -106,7 +106,7 @@ public record PEUnboundedMapCodec<KEY, VALUE, MAP extends Map<KEY, VALUE>>(
 
 		private void accept(final T input) {
 			DataResult<KEY> keyResult = keyCodec().decoder().parse(ops, input);
-			if (lenientKey() && keyResult.isError()) {
+			if (lenientKey() && keyResult.result().isEmpty()) {
 				//Skip this key as it is invalid (potentially representing something unloaded)
 				// Note: We log the error to help diagnose any issues
 				//TODO: Do we want to try and allow partial deserialization for example if it just has invalid components? (probably not)

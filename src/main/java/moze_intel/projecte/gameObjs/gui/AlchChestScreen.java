@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.client.renderer.RenderType;
 
 public class AlchChestScreen extends PEContainerScreen<AlchChestContainer> {
 
@@ -20,7 +21,7 @@ public class AlchChestScreen extends PEContainerScreen<AlchChestContainer> {
 
 	@Override
 	protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int x, int y) {
-		graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+		graphics.blit(RenderType::guiTextured, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 	}
 
 	@Override

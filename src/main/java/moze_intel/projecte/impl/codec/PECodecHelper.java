@@ -154,7 +154,7 @@ public class PECodecHelper implements IPECodecHelper {
 		return codec.mapResult(new ResultFunction<>() {//Like orElse except logs the error
 			@Override
 			public <T> DataResult<TYPE> apply(DynamicOps<T> ops, MapLike<T> input, DataResult<TYPE> result) {
-				if (result.isError()) {
+				if (result.result().isEmpty()) {
 					PECore.LOGGER.error(onError.get(), result.error().orElseThrow().message());
 					//If there is a key that is not serializable promote it to an invalid object. This will be filtered out before converting to a map
 					// but allows for us to collect and see what errors might exist in the values
@@ -177,7 +177,7 @@ public class PECodecHelper implements IPECodecHelper {
 
 	public static <TYPE> void writeToFile(HolderLookup.Provider registries, Path path, Codec<TYPE> codec, TYPE value, String fileDescription) {
 		DataResult<JsonElement> result = codec.encodeStart(registries.createSerializationContext(JsonOps.INSTANCE), value);
-		if (result.isError()) {
+		if (result.result().isEmpty()) {
 			PECore.LOGGER.error("Failed to convert {} to json: {}", fileDescription, result.error().orElseThrow().message());
 			return;
 		}
@@ -212,7 +212,7 @@ public class PECodecHelper implements IPECodecHelper {
 			return Optional.empty();
 		}
 		DataResult<TYPE> result = codec.parse(ops, json);
-		if (result.isError()) {
+		if (result.result().isEmpty()) {
 			PECore.LOGGER.error("Couldn't parse {}: {}", description, result.error().orElseThrow().message());
 			return Optional.empty();
 		}

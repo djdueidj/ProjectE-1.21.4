@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.client.renderer.RenderType;
 
 public class GUIRMFurnace extends GUIDMFurnace<RMFurnaceContainer> {
 
@@ -23,6 +24,6 @@ public class GUIRMFurnace extends GUIDMFurnace<RMFurnaceContainer> {
 
 	@Override
 	protected void renderBurnProgress(@NotNull GuiGraphics graphics, int burnProgress) {
-		graphics.blit(texture, leftPos + 88, topPos + 34, 210, 14, burnProgress, 16);
+		graphics.blit(RenderType::guiTextured, texture, leftPos + 88, topPos + 34, 210, 14, burnProgress, 16, 256, 256);
 	}
 }

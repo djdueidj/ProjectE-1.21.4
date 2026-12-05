@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.client.renderer.RenderType;
 
 public class GUIDMFurnace<CONTAINER extends DMFurnaceContainer> extends PEContainerScreen<CONTAINER> {
 
@@ -43,12 +44,12 @@ public class GUIDMFurnace<CONTAINER extends DMFurnaceContainer> extends PEContai
 
 	@Override
 	protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int x, int y) {
-		graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+		graphics.blit(RenderType::guiTextured, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
 		if (furnace.isLit()) {
 			int litProgress = Mth.ceil(furnace.getLitProgress() * 11) + 1;
 			int litPortion = LIT_SIZE - litProgress;
-			graphics.blitSprite(LIT_PROGRESS_SPRITE, LIT_SIZE, LIT_SIZE, 0, litPortion, leftPos + getLitX(), topPos + 36 + litPortion, LIT_SIZE, litProgress);
+			graphics.blitSprite(RenderType::guiTextured, LIT_PROGRESS_SPRITE, LIT_SIZE, LIT_SIZE, 0, litPortion, leftPos + getLitX(), topPos + 36 + litPortion, LIT_SIZE, litProgress);
 		}
 
 		int burnProgress = Mth.ceil(furnace.getBurnProgress() * 24);
@@ -56,6 +57,6 @@ public class GUIDMFurnace<CONTAINER extends DMFurnaceContainer> extends PEContai
 	}
 
 	protected void renderBurnProgress(@NotNull GuiGraphics graphics, int burnProgress) {
-		graphics.blit(texture, leftPos + 73, topPos + 34, 179, 14, burnProgress, 16);
+		graphics.blit(RenderType::guiTextured, texture, leftPos + 73, topPos + 34, 179, 14, burnProgress, 16, 256, 256);
 	}
 }
