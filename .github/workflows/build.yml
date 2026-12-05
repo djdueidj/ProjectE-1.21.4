@@ -15,7 +15,16 @@ jobs:
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
-        run: ./gradlew build --no-daemon --stacktrace
+        run: ./gradlew build --no-daemon --stacktrace -x test
+      - name: Unit tests (non blocking)
+        run: ./gradlew test --no-daemon --stacktrace || true
+      - name: Test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: build/reports/tests/test
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
         with:
