@@ -58,6 +58,51 @@ jobs:
           fi
           pkill -f neoforged || true
           wait $GP || true
+      - name: Client smoke test
+        continue-on-error: true
+        run: |
+          WS=$GITHUB_WORKSPACE
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglu1-mesa mesa-utils imagemagick xdotool
+          mkdir -p "$WS/run/saves"
+          rm -rf "$WS/run/saves/SmokeWorld"
+          cp -r "$RUNNER_TEMP/srv/world" "$WS/run/saves/SmokeWorld"
+          rm -f "$WS/run/saves/SmokeWorld/session.lock"
+          Xvfb :99 -screen 0 1280x800x24 &
+          sleep 3
+          export DISPLAY=:99
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export MESA_GL_VERSION_OVERRIDE=4.5
+          cd "$WS"
+          ( timeout 600 ./gradlew runClient -Ppe_quickplay=SmokeWorld --no-daemon > client.out 2>&1 || true ) &
+          CPID=$!
+          mkdir -p client-artifacts
+          OK=0
+          for i in $(seq 1 150); do
+            sleep 4
+            if grep -qa 'Done (' run/logs/latest.log 2>/dev/null; then OK=1; break; fi
+            if grep -qa 'Crash report\|A fatal error' run/logs/latest.log 2>/dev/null; then break; fi
+          done
+          sleep 12
+          import -window root client-artifacts/world.png 2>/dev/null || true
+          xdotool key --delay 400 t || true
+          sleep 2
+          xdotool type --delay 40 "/give @p projecte:philosophers_stone" || true
+          sleep 2
+          xdotool key Return || true
+          sleep 3
+          xdotool key --delay 400 e || true
+          sleep 4
+          xdotool mousemove 426 603 || true
+          sleep 3
+          import -window root client-artifacts/inventory.png 2>/dev/null || true
+          cp run/logs/latest.log client-artifacts/latest.log 2>/dev/null || true
+          cp client.out client-artifacts/ 2>/dev/null || true
+          echo "CLIENT_WORLD_OK=$OK"
+          pkill -f neoforged || true
+          kill $CPID 2>/dev/null || true
+          wait $CPID 2>/dev/null || true
+          if [ "$OK" != "1" ]; then exit 1; fi
       - name: Server log
         if: always()
         uses: actions/upload-artifact@v4
@@ -67,4 +112,5 @@ jobs:
             ${{ runner.temp }}/srv/server.log
             ${{ runner.temp }}/srv/jstack/
             ${{ runner.temp }}/srv/logs/
+            client-artifacts/
           if-no-files-found: ignore

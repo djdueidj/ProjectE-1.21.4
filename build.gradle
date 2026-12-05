@@ -186,6 +186,11 @@ neoForge.runs {
             //If the property is present and set to true, enable dev login
             devLogin = true
         }
+        //CI smoke testing helper: -Ppe_quickplay=<save folder name> boots straight into an existing world
+        def quickPlay = findProperty('pe_quickplay')
+        if (quickPlay) {
+            programArguments.addAll('--quickPlaySingleplayer', quickPlay.toString())
+        }
     }
     clientAlt {
         client()
