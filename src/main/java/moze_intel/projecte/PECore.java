@@ -187,7 +187,10 @@ public class PECore {
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {
-		new ThreadCheckUpdate().start();
+		if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+			//The update checker talks to the client player, so it must not even be constructed on a dedicated server
+			new ThreadCheckUpdate().start();
+		}
 		EMCMappingHandler.loadMappers();
 
 		event.enqueueWork(() -> {

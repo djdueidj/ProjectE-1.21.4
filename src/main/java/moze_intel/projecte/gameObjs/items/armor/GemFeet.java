@@ -4,12 +4,12 @@ import com.google.common.base.Suppliers;
 import java.util.List;
 import java.util.function.Supplier;
 import moze_intel.projecte.PECore;
+import moze_intel.projecte.client.GemFeetClientHelper;
 import moze_intel.projecte.gameObjs.registries.PEDataComponentTypes;
 import moze_intel.projecte.utils.ClientKeyHelper;
 import moze_intel.projecte.utils.PEKeybind;
 import moze_intel.projecte.utils.text.PELang;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -63,8 +63,8 @@ public class GemFeet extends GemArmorBase {
 	}
 
 	private static boolean isJumpPressed(Player player) {
-		if (FMLEnvironment.dist.isClient() && player instanceof LocalPlayer clientPlayer) {
-			return clientPlayer.input.keyPresses.jump();
+		if (FMLEnvironment.dist.isClient()) {
+			return GemFeetClientHelper.isJumpPressed(player);
 		}
 		return false;
 	}
