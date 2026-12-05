@@ -190,7 +190,7 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 		try {
 			//Note: We include the hasContainerItem check in the try catch, as if a mod is handling tags incorrectly
 			// there is a chance their hasContainerItem is checking something about tags, and
-			ItemStack remainder = stack.getCraftingRemainingItem();
+			ItemStack remainder = stack.getCraftingRemainder();
 			hasContainerItem = !remainder.isEmpty();
 			if (hasContainerItem) {
 				//If this item has a container for the stack, we remove the cost of the container itself

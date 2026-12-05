@@ -264,7 +264,7 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 					fuelItem.shrink(1);
 					furnace.fuelInv.onContentsChanged(0);
 					if (fuelItem.isEmpty()) {
-						furnace.fuelInv.setStackInSlot(0, copy.getCraftingRemainingItem());
+						furnace.fuelInv.setStackInSlot(0, copy.getCraftingRemainder());
 					}
 					furnace.markDirty(level, pos, false);
 				}
