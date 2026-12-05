@@ -45,7 +45,7 @@ public class BrewingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
 			PECore.LOGGER.error("Failed to get server and potion data when trying to map potions");
 			return;
 		}
-		PotionBrewing potionBrewing = server.potionBrewing();
+		PotionBrewing potionBrewing = server.overworld().potionBrewing();
 		Set<ItemInfo> allReagents = mapAllReagents(potionBrewing);
 		Set<ItemInfo> allInputs = mapAllInputs(potionBrewing);
 
@@ -77,40 +77,10 @@ public class BrewingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
 			}
 		}
 
-		Set<Class<?>> canNotMap = new HashSet<>();
-		for (IBrewingRecipe recipe : potionBrewing.getRecipes()) {
-			if (recipe instanceof BrewingRecipe brewingRecipe) {
-				ItemStack[] validInputs = getMatchingStacks(brewingRecipe.getInput());
-				ItemStack[] validReagents = getMatchingStacks(brewingRecipe.getIngredient());
-				if (validInputs == null || validReagents == null) {
-					//Skip brewing recipes that we are not able to process such as ones using tags
-					// as ingredients, as tags don't exist when the brewing recipe is being defined
-					continue;
-				}
-				ItemStack output = brewingRecipe.getOutput();
-				NormalizedSimpleStack nssOut = NSSItem.createItem(output);
-				for (ItemStack validInput : validInputs) {
-					NormalizedSimpleStack nssInput = NSSItem.createItem(validInput);
-					for (ItemStack validReagent : validReagents) {
-						//Add the conversion, 3 input + x reagent = 3 y output as strictly speaking the only one of the three parts
-						// in the recipe that are required to be one in stack size is the input
-						mapper.addConversion(3 * output.getCount(), nssOut, EMCHelper.intMapOf(
-								nssInput, 3,
-								NSSItem.createItem(validReagent), validReagent.getCount()
-						));
-						recipeCount++;
-					}
-				}
-			} else {
-				canNotMap.add(recipe.getClass());
-			}
-		}
-
+		//Note: NeoForge's custom brewing recipes are registered in a separate registry which is not exposed in 1.21.4,
+		// so we only map the recipes that are part of the vanilla potion brewing data
 		PECore.debugLog("{} Statistics:", getName());
 		PECore.debugLog("Found {} Brewing Recipes", recipeCount);
-		for (Class<?> c : canNotMap) {
-			PECore.debugLog("Could not map Brewing Recipes with Type: {}", c.getName());
-		}
 	}
 
 	@Override
@@ -131,7 +101,7 @@ public class BrewingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
 	@Nullable
 	private static ItemStack[] getMatchingStacks(Ingredient ingredient) {
 		try {
-			return ingredient.getItems();
+			return ingredient.items().map(holder -> new ItemStack(holder.value())).toArray(ItemStack[]::new);
 		} catch (Exception e) {
 			return null;
 		}
@@ -166,7 +136,7 @@ public class BrewingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
 				}
 			}
 		}
-		for (Holder<Potion> potion : BuiltInRegistries.POTION.holders().toList()) {
+		for (Holder<Potion> potion : BuiltInRegistries.POTION.listElements().toList()) {
 			PotionContents contents = new PotionContents(potion);
 			for (ItemInfo input : inputs) {
 				ItemStack stack = input.createStack();

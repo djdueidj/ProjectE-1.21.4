@@ -82,7 +82,7 @@ public class DiviningRod extends ItemPE implements IItemMode<DiviningMode> {
 				for (RecipeHolder<SmeltingRecipe> furnaceRecipeHolder : furnaceRecipes) {
 					SmeltingRecipe furnaceRecipe = furnaceRecipeHolder.value();
 					if (furnaceRecipe.getIngredients().getFirst().test(blockStack)) {
-						long currentValue = IEMCProxy.INSTANCE.getValue(furnaceRecipe.getResultItem(level.registryAccess()));
+						long currentValue = IEMCProxy.INSTANCE.getValue(furnaceRecipe.result());
 						if (currentValue != 0) {
 							if (!emcValues.contains(currentValue)) {
 								emcValues.add(currentValue);

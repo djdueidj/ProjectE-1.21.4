@@ -34,7 +34,7 @@ public class TippedArrowMapper extends SpecialRecipeMapper<TippedArrowRecipe> {
 	@Override
 	protected boolean handleRecipe(IMappingCollector<NormalizedSimpleStack, Long> mapper, RegistryAccess registryAccess, INSSFakeGroupManager fakeGroupManager) {
 		NSSItem nssArrow = NSSItem.createItem(Items.ARROW);
-		List<Holder.Reference<Potion>> potions = BuiltInRegistries.POTION.holders().toList();
+		List<Holder.Reference<Potion>> potions = BuiltInRegistries.POTION.listElements().toList();
 		for (Holder<Potion> potionType : potions) {
 			PotionContents potionContents = new PotionContents(potionType);
 			mapper.addConversion(8, createItem(TIPPED_ARROW, potionContents), EMCHelper.intMapOf(

@@ -39,7 +39,7 @@ public class EntitySWRGProjectile extends NoGravityThrowableProjectile {
 			// Undo the 0.99 (0.8 in water) drag applied in superclass
 			double inverse = 1D / (isInWater() ? 0.8D : 0.99D);
 			this.setDeltaMovement(this.getDeltaMovement().scale(inverse));
-			if (!level().isClientSide && isAlive() && getY() > level().getMaxBuildHeight() && level().isRaining()) {
+			if (!level().isClientSide && isAlive() && getY() > level().getMaxY() && level().isRaining()) {
 				if (level().getLevelData() instanceof ServerLevelData levelData) {
 					levelData.setThundering(true);
 				}

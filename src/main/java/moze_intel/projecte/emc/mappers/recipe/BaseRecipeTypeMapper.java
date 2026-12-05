@@ -28,6 +28,12 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.crafting.SingleItemRecipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.crafting.TransmuteRecipe;
+import net.minecraft.world.item.crafting.SmithingTransformRecipe;
+import org.jetbrains.annotations.NotNull;
 
 //TODO: Fix recipe mapping for things containing EMC not working properly? (aka full klein stars)
 // We probably could do it with a set value before, make it a grouping of a fake stack that has
@@ -50,7 +56,7 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 			//Skip handling of any "special" recipes as they might have issues if we try to handle them
 			return false;
 		}
-		ItemStack recipeOutput = recipe.getResultItem(registryAccess);
+		ItemStack recipeOutput = getRecipeOutput(recipe);
 		if (recipeOutput.isEmpty()) {
 			//If there is no output (for example a special recipe), don't mark it that we handled it
 			return false;
@@ -149,23 +155,27 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 		return stack.getItem() == Items.BARRIER && stack.getHoverName() instanceof MutableComponent hoverName && hoverName.getString().startsWith("Empty Tag: ");
 	}
 
+	@NotNull
+	private static ItemStack getRecipeOutput(@NotNull Recipe<?> recipe) {
+		if (recipe instanceof SingleItemRecipe singleItemRecipe) {
+			return singleItemRecipe.result();
+		} else if (recipe instanceof ShapedRecipe shapedRecipe) {
+			return shapedRecipe.result;
+		} else if (recipe instanceof ShapelessRecipe shapelessRecipe) {
+			return shapelessRecipe.result;
+		} else if (recipe instanceof TransmuteRecipe transmuteRecipe) {
+			return new ItemStack(transmuteRecipe.result.value());
+		} else if (recipe instanceof SmithingTransformRecipe smithingRecipe) {
+			return smithingRecipe.result.copy();
+		}
+		return ItemStack.EMPTY;
+	}
+
 	private ItemStack[] getMatchingStacks(Ingredient ingredient, ResourceLocation recipeID) {
 		try {
-			return ingredient.getItems();
+			return ingredient.items().map(holder -> new ItemStack(holder.value())).toArray(ItemStack[]::new);
 		} catch (Exception e) {
-			ICustomIngredient customIngredient = ingredient.getCustomIngredient();
-			if (customIngredient != null) {//Should basically always be the case
-				ResourceLocation name = NeoForgeRegistries.INGREDIENT_TYPES.getKey(customIngredient.getType());
-				if (name == null) {
-					PECore.LOGGER.error(LogUtils.FATAL_MARKER, "Error mapping recipe {}. Ingredient of type: {} crashed when getting the matching stacks. "
-															   + "Please report this to the ingredient's creator.", recipeID, customIngredient.getClass(), e);
-				} else {
-					PECore.LOGGER.error(LogUtils.FATAL_MARKER, "Error mapping recipe {}. Ingredient of type: {} crashed when getting the matching stacks. "
-															   + "Please report this to the ingredient's creator ({}).", recipeID, name, name.getNamespace(), e);
-				}
-			} else {
-				PECore.LOGGER.error(LogUtils.FATAL_MARKER, "Error mapping recipe {}. Crashed when getting the matching stacks.", recipeID, e);
-			}
+			PECore.LOGGER.error(LogUtils.FATAL_MARKER, "Error mapping recipe {}. Ingredient crashed when getting the matching stacks.", recipeID, e);
 			return new ItemStack[0];
 		}
 	}
@@ -183,7 +193,7 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 			hasContainerItem = item.hasCraftingRemainingItem(stack);
 			if (hasContainerItem) {
 				//If this item has a container for the stack, we remove the cost of the container itself
-				ingredientMap.mergeInt(NSSItem.createItem(item.getCraftingRemainingItem(stack)), -1, Constants.INT_SUM);
+				ingredientMap.mergeInt(NSSItem.createItem(item.getCraftingRemainingItem()), -1, Constants.INT_SUM);
 			}
 		} catch (Exception e) {
 			ResourceLocation itemName = BuiltInRegistries.ITEM.getKey(item);

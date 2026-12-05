@@ -108,7 +108,7 @@ public class DumpMissingEmc {
 		}
 
 		Set<ItemInfo> missing = new HashSet<>();
-		for (Item item : registryAccess.registryOrThrow(Registries.ITEM)) {
+		for (Item item : registryAccess.lookupOrThrow(Registries.ITEM)) {
 			//Skip air, and skip any items that are not currently enabled in the world
 			if (item != Items.AIR && item.isEnabled(features)) {
 				//Note: This is intentionally not using Item#getDefaultInstance as data component based variants should be based on the creative mode tabs

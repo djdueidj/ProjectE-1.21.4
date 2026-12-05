@@ -45,7 +45,7 @@ public class PhiloStoneSmeltingRecipe extends CustomRecipe {
 		}
 		//If we have at least one matching recipe, return the output
 		//Note: It is multiplied by seven as we have seven inputs
-		ItemStack output = matchingRecipes.stream().findFirst().get().value().getResultItem(registryAccess);
+		ItemStack output = matchingRecipes.stream().findFirst().get().value().result();
 		return output.copyWithCount(output.getCount() * 7);
 	}
 

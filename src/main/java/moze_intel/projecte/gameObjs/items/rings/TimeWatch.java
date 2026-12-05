@@ -147,7 +147,7 @@ public class TimeWatch extends PEToggleItem implements IPedestalItem, IItemCharg
 						//In general this should always be the case, so we inline some of the logic
 						// to optimize the calls to try and make extra ticks as cheap as possible
 						if (chunk.isTicking(pos)) {
-							ProfilerFiller profiler = level.getProfiler();
+							ProfilerFiller profiler = net.minecraft.util.profiling.Profiler.get();
 							//Note: We intentionally don't start tracking with the TimeTracker that neo patches in
 							// because we don't want to override tracking for the pedestal
 							profiler.push(tickingWrapper::getType);

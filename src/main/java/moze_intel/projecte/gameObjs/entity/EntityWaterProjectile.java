@@ -68,7 +68,7 @@ public class EntityWaterProjectile extends NoGravityThrowableProjectile {
 					}
 				}
 			}
-			if (getY() > level.getMaxBuildHeight()) {
+			if (getY() > level.getMaxY()) {
 				LevelData worldInfo = level.getLevelData();
 				worldInfo.setRaining(true);
 				discard();

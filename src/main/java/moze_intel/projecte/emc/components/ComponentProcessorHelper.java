@@ -70,7 +70,7 @@ public class ComponentProcessorHelper implements IComponentProcessorHelper {
 
 	private ItemStack[] getMatchingStacks(Ingredient ingredient) {
 		try {
-			return ingredient.getItems();
+			return ingredient.items().map(holder -> new ItemStack(holder.value())).toArray(ItemStack[]::new);
 		} catch (Exception e) {
 			//Note: In theory this should never throw as it is called after all the reload listeners have fired, but in case it does error: catch it
 			ICustomIngredient customIngredient = ingredient.getCustomIngredient();

@@ -59,12 +59,12 @@ public class EntityHomingArrow extends Arrow {
 		if (tickCount > 3) {
 			if (!level().isClientSide) {
 				Entity target = getTarget();
-				if (target != null && (!target.isAlive() || this.inGround)) {
+				if (target != null && (!target.isAlive() || this.isInGround())) {
 					entityData.set(DW_TARGET_ID, NO_TARGET);
 					target = null;
 				}
 
-				if (target == null && !this.inGround && newTargetCooldown <= 0) {
+				if (target == null && !this.isInGround() && newTargetCooldown <= 0) {
 					findNewTarget();
 				} else {
 					newTargetCooldown--;
@@ -72,7 +72,7 @@ public class EntityHomingArrow extends Arrow {
 			}
 
 			Entity target = getTarget();
-			if (target != null && !this.inGround) {
+			if (target != null && !this.isInGround()) {
 				Vec3 arrowMotion = getDeltaMovement();
 				Vec3 particlePos = position().add(arrowMotion.scale(0.25));
 				Vec3 particleSpeed = arrowMotion.scale(-0.5).add(0, 0.2, 0);

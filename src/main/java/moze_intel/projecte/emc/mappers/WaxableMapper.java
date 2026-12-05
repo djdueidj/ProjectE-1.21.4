@@ -26,7 +26,7 @@ public class WaxableMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
 	@Override
 	public void addMappings(IMappingCollector<NormalizedSimpleStack, Long> mapper, ReloadableServerResources serverResources,
 			RegistryAccess registryAccess, ResourceManager resourceManager) {
-		Registry<Block> blocks = registryAccess.registryOrThrow(Registries.BLOCK);
+		Registry<Block> blocks = registryAccess.lookupOrThrow(Registries.BLOCK);
 		NSSItem wax = NSSItem.createItem(Items.HONEYCOMB);
 		int recipeCount = 0;
 		for (Map.Entry<ResourceKey<Block>, Waxable> entry : blocks.getDataMap(NeoForgeDataMaps.WAXABLES).entrySet()) {
