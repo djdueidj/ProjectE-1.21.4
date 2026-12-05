@@ -48,7 +48,8 @@ public class PEArmorMaterials {
 		return new ArmorMaterial(
 				DURABILITY,
 				DIAMOND_RESISTANCES,
-				0,
+				//1.21.4 requires a positive enchantment value, vanilla diamond armor uses 10
+				10,
 				SoundEvents.ARMOR_EQUIP_NETHERITE,
 				2,
 				knockbackResistance,
