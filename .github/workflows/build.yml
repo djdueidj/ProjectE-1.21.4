@@ -30,6 +30,7 @@ jobs:
           java -jar installer.jar --installServer
           mkdir -p mods
           cp "$WS"/build/libs/projecte-*.jar mods/ 2>/dev/null || true
+          rm -f mods/*-api.jar mods/*-sources.jar
           ls mods
           echo "eula=true" > eula.txt
           printf 'level-type=minecraft\:flat\nonline-mode=false\nmax-tick-time=-1\n' > server.properties
