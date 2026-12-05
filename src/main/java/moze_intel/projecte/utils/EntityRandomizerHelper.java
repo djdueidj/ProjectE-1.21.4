@@ -66,7 +66,7 @@ public class EntityRandomizerHelper {
 	}
 
 	private static EntityType<?> getRandomTagEntry(RandomSource random, Registry<EntityType<?>> registry, TagKey<EntityType<?>> tagKey, EntityType<?> toExclude) {
-		Optional<HolderSet.Named<EntityType<?>>> optionalTag = registry.getTag(tagKey);
+		Optional<HolderSet.Named<EntityType<?>>> optionalTag = registry.get(tagKey);
 		if (optionalTag.isEmpty()) {
 			//Failed to get the tag
 			return toExclude;

@@ -20,7 +20,7 @@ public final class FuelMapper {
 	 * Used on server to load the map based on the tag
 	 */
 	public static void loadMap() {
-		FUEL_MAP = HolderSet.direct(BuiltInRegistries.ITEM.getTag(PETags.Items.COLLECTOR_FUEL)
+		FUEL_MAP = HolderSet.direct(BuiltInRegistries.ITEM.get(PETags.Items.COLLECTOR_FUEL)
 				.stream()
 				.flatMap(HolderSet::stream)
 				.filter(IEMCProxy.INSTANCE::hasValue)

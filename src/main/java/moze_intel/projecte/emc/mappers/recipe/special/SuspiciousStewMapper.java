@@ -40,7 +40,7 @@ public class SuspiciousStewMapper extends SpecialRecipeMapper<SuspiciousStewReci
 
 	@Override
 	protected boolean handleRecipe(IMappingCollector<NormalizedSimpleStack, Long> mapper, RegistryAccess registryAccess, INSSFakeGroupManager fakeGroupManager) {
-		Optional<Named<Item>> tag = BuiltInRegistries.ITEM.getTag(ItemTags.SMALL_FLOWERS);
+		Optional<Named<Item>> tag = BuiltInRegistries.ITEM.get(ItemTags.SMALL_FLOWERS);
 		if (tag.isPresent()) {
 			Named<Item> flowersTag = tag.get();
 			NSSItem nssBowl = NSSItem.createItem(Items.BOWL);

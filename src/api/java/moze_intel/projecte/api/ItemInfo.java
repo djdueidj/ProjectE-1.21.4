@@ -131,7 +131,7 @@ public final class ItemInfo {
 		if (stack.representsTag()) {
 			return null;
 		}
-		Optional<Holder.Reference<Item>> holder = BuiltInRegistries.ITEM.getHolder(stack.getResourceLocation());
+		Optional<Holder.Reference<Item>> holder = BuiltInRegistries.ITEM.get(ResourceKey.create(Registries.ITEM, stack.getResourceLocation()));
 		//noinspection OptionalIsPresent - Capturing lambda
 		if (holder.isEmpty()) {
 			return null;

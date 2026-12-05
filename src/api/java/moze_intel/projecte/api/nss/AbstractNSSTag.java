@@ -82,7 +82,7 @@ public abstract class AbstractNSSTag<TYPE> implements NSSTag {
 	 */
 	protected final Optional<HolderSet.Named<TYPE>> getTag(Registry<TYPE> registry) {
 		if (representsTag()) {
-			return registry.getTag(TagKey.create(registry.key(), getResourceLocation()));
+			return registry.get(TagKey.create(registry.key(), getResourceLocation()));
 		}
 		return Optional.empty();
 	}
