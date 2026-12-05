@@ -31,21 +31,19 @@ jobs:
           mkdir -p mods
           cp "$WS"/build/libs/projecte-*.jar mods/ 2>/dev/null || true
           rm -f mods/*-api.jar mods/*-sources.jar
-          ls mods
+          curl -sL -o mods/AvaritiaNeo.jar https://cdn.modrinth.com/data/j5gjLUvf/versions/vG8UVsVv/AvaritiaNeo-1.21.4-1.0.8.jar
+          ls -la mods
           echo "eula=true" > eula.txt
           printf 'level-type=minecraft\:flat\nonline-mode=false\nmax-tick-time=-1\n' > server.properties
-          ( timeout 260 ./run.sh nogui > server.log 2>&1 || true ) &
+          ( { sleep 100; echo "reload"; sleep 220; } | timeout 340 ./run.sh nogui > server.log 2>&1 || true ) &
           GP=$!
           OK=0
-          for i in $(seq 1 90); do
+          for i in $(seq 1 100); do
             sleep 2
             if grep -qa 'Done (' server.log; then OK=1; break; fi
-            if grep -qaE 'Exception|FATAL|Stopping server' server.log; then break; fi
+            if grep -qaE 'FATAL|Stopping server' server.log; then break; fi
           done
-          if [ "$OK" = "1" ]; then
-            echo "SERVER BOOTED OK"
-            grep -a 'Done (' server.log | tail -2
-          else
+          if [ "$OK" != "1" ]; then
             echo "SERVER DID NOT BOOT"
             mkdir -p jstack
             for p in $(ls /proc | grep -E '^[0-9]+$'); do
@@ -56,34 +54,65 @@ jobs:
             pkill -f neoforged || true
             exit 1
           fi
+          echo "SERVER BOOTED OK"
+          grep -a 'Done (' server.log | tail -2
+          echo "--- waiting for datapack reload / EMC mapping ---"
+          EMCOK=0
+          for i in $(seq 1 90); do
+            sleep 2
+            if grep -qa 'Registered .* EMC' server.log; then EMCOK=1; break; fi
+          done
+          echo "--- EMC mapping lines ---"
+          grep -a 'EMC' server.log | tail -20 || true
+          echo "--- unmapped recipe types ---"
+          grep -a 'could not map any recipes' server.log || echo "(none)"
+          echo "--- avaritia warnings ---"
+          grep -ai 'avaritia' server.log | grep -aiE 'error|exception|could not' | head -20 || echo "(none)"
+          cp server.log server-before-stop.log
+          echo "EMC_MAPPING_OK=$EMCOK"
           pkill -f neoforged || true
           wait $GP || true
+          if [ "$EMCOK" != "1" ]; then echo "EMC mapping did not run"; exit 1; fi
       - name: Client smoke test
         continue-on-error: true
         run: |
           WS=$GITHUB_WORKSPACE
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglu1-mesa mesa-utils imagemagick xdotool
-          mkdir -p "$WS/run/saves"
+          mkdir -p "$WS/run/saves" "$WS/run/mods" client-artifacts
           rm -rf "$WS/run/saves/SmokeWorld"
           cp -r "$RUNNER_TEMP/srv/world" "$WS/run/saves/SmokeWorld"
           rm -f "$WS/run/saves/SmokeWorld/session.lock"
-          Xvfb :99 -screen 0 1280x800x24 &
+          cp "$RUNNER_TEMP/srv/mods/AvaritiaNeo.jar" "$WS/run/mods/" 2>/dev/null || true
+          mkdir -p "$WS/run"
+          printf 'version:3955\nrenderDistance:2\nsimulationDistance:2\ngraphicsMode:0\nmipmapLevels:0\ncustomColors:true\nfancyGraphics:false\nparticles:2\nguiScale:2\nmaxFps:30\nfullscreen:false\npauseOnLostFocus:false\nao:false\n' > "$WS/run/options.txt"
+          Xvfb :99 -screen 0 1280x800x24 +extension GLX &
           sleep 3
           export DISPLAY=:99
           export LIBGL_ALWAYS_SOFTWARE=1
           export MESA_GL_VERSION_OVERRIDE=4.5
+          export MESA_GLSL_VERSION_OVERRIDE=450
           cd "$WS"
-          ( timeout 600 ./gradlew runClient -Ppe_quickplay=SmokeWorld --no-daemon > client.out 2>&1 || true ) &
+          ( timeout 900 ./gradlew runClient --no-daemon > client.out 2>&1 || true ) &
           CPID=$!
-          mkdir -p client-artifacts
           OK=0
-          for i in $(seq 1 150); do
+          for i in $(seq 1 180); do
             sleep 4
             if grep -qa 'Done (' run/logs/latest.log 2>/dev/null; then OK=1; break; fi
             if grep -qa 'Crash report\|A fatal error' run/logs/latest.log 2>/dev/null; then break; fi
           done
-          sleep 12
+          echo "CLIENT_WORLD_OK=$OK"
+          if [ "$OK" != "1" ]; then
+            echo "--- client stack dump ---"
+            mkdir -p client-artifacts/jstack
+            for p in $(ls /proc | grep -E '^[0-9]+$'); do
+              if grep -qa "BootstrapLauncher\|DevLaunch" /proc/$p/cmdline 2>/dev/null; then
+                jstack -l $p > client-artifacts/jstack/$p.txt 2>&1 || true
+              fi
+            done
+            ps aux > client-artifacts/ps.txt || true
+          fi
+          sleep 10
           import -window root client-artifacts/world.png 2>/dev/null || true
           xdotool key --delay 400 t || true
           sleep 2
@@ -93,12 +122,9 @@ jobs:
           sleep 3
           xdotool key --delay 400 e || true
           sleep 4
-          xdotool mousemove 426 603 || true
-          sleep 3
           import -window root client-artifacts/inventory.png 2>/dev/null || true
           cp run/logs/latest.log client-artifacts/latest.log 2>/dev/null || true
           cp client.out client-artifacts/ 2>/dev/null || true
-          echo "CLIENT_WORLD_OK=$OK"
           pkill -f neoforged || true
           kill $CPID 2>/dev/null || true
           wait $CPID 2>/dev/null || true

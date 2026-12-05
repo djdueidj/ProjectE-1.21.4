@@ -22,6 +22,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -31,6 +33,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.crafting.SmithingRecipe;
 import net.minecraft.world.item.crafting.TransmuteRecipe;
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import org.jetbrains.annotations.NotNull;
@@ -56,7 +59,7 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 			//Skip handling of any "special" recipes as they might have issues if we try to handle them
 			return false;
 		}
-		ItemStack recipeOutput = getRecipeOutput(recipe);
+		ItemStack recipeOutput = getRecipeOutput(recipe, registryAccess);
 		if (recipeOutput.isEmpty()) {
 			//If there is no output (for example a special recipe), don't mark it that we handled it
 			return false;
@@ -147,8 +150,32 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 				}
 			}
 		}
-		mapper.addConversion(recipeOutput.getCount(), NSSItem.createItem(recipeOutput), ingredientMap);
+		mapper.addConversion(recipeOutput.getCount(), NSSItem.createItem(recipeOutput), applyInputMultiplier(recipe, ingredientMap));
 		return true;
+	}
+
+	/**
+	 * Some modded crafting stations (compressors and the like) consume a configurable amount of a single ingredient. Scale the cost up when
+	 * such a value can be detected, so that the resulting EMC value is not massively undervalued.
+	 */
+	private static Object2IntMap<NormalizedSimpleStack> applyInputMultiplier(Recipe<?> recipe, Object2IntMap<NormalizedSimpleStack> ingredientMap) {
+		if (ingredientMap.size() != 1 || isVanillaRecipe(recipe)) {
+			return ingredientMap;
+		}
+		int multiplier = GenericRecipeSupport.guessInputMultiplier(recipe);
+		if (multiplier <= 1) {
+			return ingredientMap;
+		}
+		Object2IntMap<NormalizedSimpleStack> scaled = new Object2IntOpenHashMap<>(ingredientMap.size());
+		for (Object2IntMap.Entry<NormalizedSimpleStack> entry : ingredientMap.object2IntEntrySet()) {
+			scaled.put(entry.getKey(), entry.getIntValue() * multiplier);
+		}
+		return scaled;
+	}
+
+	private static boolean isVanillaRecipe(Recipe<?> recipe) {
+		return recipe instanceof CraftingRecipe || recipe instanceof AbstractCookingRecipe || recipe instanceof SingleItemRecipe
+			   || recipe instanceof SmithingRecipe;
 	}
 
 	private static boolean representsEmptyTag(ItemStack stack) {
@@ -156,7 +183,7 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 	}
 
 	@NotNull
-	private static ItemStack getRecipeOutput(@NotNull Recipe<?> recipe) {
+	private static ItemStack getVanillaOutput(@NotNull Recipe<?> recipe) {
 		if (recipe instanceof SingleItemRecipe singleItemRecipe) {
 			return singleItemRecipe.result();
 		} else if (recipe instanceof ShapedRecipe shapedRecipe) {
@@ -169,6 +196,19 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 			return smithingRecipe.result.copy();
 		}
 		return ItemStack.EMPTY;
+	}
+
+	/**
+	 * Resolves the output of a recipe, also supporting recipe classes that come from other mods.
+	 */
+	@NotNull
+	protected ItemStack getRecipeOutput(@NotNull Recipe<?> recipe, @NotNull RegistryAccess registryAccess) {
+		ItemStack output = getVanillaOutput(recipe);
+		if (!output.isEmpty()) {
+			return output;
+		}
+		ItemStack guessed = GenericRecipeSupport.guessOutput(recipe, registryAccess);
+		return guessed == null ? ItemStack.EMPTY : guessed;
 	}
 
 	private ItemStack[] getMatchingStacks(Ingredient ingredient, ResourceLocation recipeID) {
@@ -227,6 +267,11 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 
 	//Allow overwriting the ingredients list because Smithing recipes don't override it themselves
 	protected Collection<Ingredient> getIngredients(Recipe<?> recipe) {
-		return recipe.placementInfo().ingredients();
+		Collection<Ingredient> ingredients = recipe.placementInfo().ingredients();
+		if (!ingredients.isEmpty()) {
+			return ingredients;
+		}
+		//Modded crafting stations do not always fill in the placement info, fall back to a generic lookup
+		return GenericRecipeSupport.guessIngredients(recipe);
 	}
 }

@@ -157,6 +157,10 @@ public class CraftingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
 		for (ResourceKey<RecipeType<?>> typeRegistryKey : canNotMap) {
 			PECore.debugLog("Could not map any Recipes of Type: {}", typeRegistryKey.location());
 		}
+		if (!canNotMap.isEmpty()) {
+			PECore.LOGGER.info("ProjectE could not map any recipes of {} recipe type(s), items from them will have no EMC: {}", canNotMap.size(),
+					canNotMap.stream().map(key -> key.location().toString()).sorted().collect(Collectors.joining(", ")));
+		}
 		NSSFake.resetNamespace();
 	}
 

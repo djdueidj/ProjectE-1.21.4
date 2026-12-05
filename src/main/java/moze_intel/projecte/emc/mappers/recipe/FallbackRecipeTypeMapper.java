@@ -8,13 +8,10 @@ import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
 import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import moze_intel.projecte.config.PEConfigTranslations;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.world.item.crafting.AbstractCookingRecipe;
-import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.minecraft.world.item.crafting.SmithingTrimRecipe;
 import java.util.Optional;
@@ -46,13 +43,10 @@ public class FallbackRecipeTypeMapper extends BaseRecipeTypeMapper {
 
 	@Override
 	public boolean handleRecipe(IMappingCollector<NormalizedSimpleStack, Long> mapper, RecipeHolder<?> recipeHolder, RegistryAccess registryAccess, INSSFakeGroupManager fakeGroupManager) {
-		Recipe<?> recipe = recipeHolder.value();
-		if (recipe instanceof CraftingRecipe || recipe instanceof AbstractCookingRecipe || recipe instanceof SingleItemRecipe ||
-			//Note: We may be able to do SmithingRecipe instead of checking these two subtypes, but we likely won't be able to retrieve the ingredients
-			recipe instanceof SmithingTransformRecipe || recipe instanceof SmithingTrimRecipe) {
-			return super.handleRecipe(mapper, recipeHolder, registryAccess, fakeGroupManager);
-		}
-		return false;
+		//Note: We no longer require the recipe to be one of the vanilla crafting classes, as recipes from other mods' crafting
+		// stations (crafting tables, extreme crafting tables, ...) can be resolved generically via their placement info,
+		// recipe display, or a reflective lookup of their result. This also covers recipes that extend the vanilla classes.
+		return super.handleRecipe(mapper, recipeHolder, registryAccess, fakeGroupManager);
 	}
 
 	@Override
