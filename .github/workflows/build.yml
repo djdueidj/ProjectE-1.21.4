@@ -36,13 +36,27 @@ jobs:
           printf 'level-type=minecraft\:flat\nonline-mode=false\nmax-tick-time=-1\n' > server.properties
           ( timeout 260 ./run.sh nogui > server.log 2>&1 || true ) &
           GP=$!
-          sleep 150
-          mkdir -p jstack
-          for p in $(ls /proc | grep -E '^[0-9]+$'); do
-            if grep -qa "minecraft.server.Main\|neoforge" /proc/$p/cmdline 2>/dev/null; then
-              jstack -l $p > jstack/$p.txt 2>&1 || true
-            fi
+          OK=0
+          for i in $(seq 1 90); do
+            sleep 2
+            if grep -qa 'Done (' server.log; then OK=1; break; fi
+            if grep -qaE 'Exception|FATAL|Stopping server' server.log; then break; fi
           done
+          if [ "$OK" = "1" ]; then
+            echo "SERVER BOOTED OK"
+            grep -a 'Done (' server.log | tail -2
+          else
+            echo "SERVER DID NOT BOOT"
+            mkdir -p jstack
+            for p in $(ls /proc | grep -E '^[0-9]+$'); do
+              if grep -qa "minecraft.server.Main\|neoforge" /proc/$p/cmdline 2>/dev/null; then
+                jstack -l $p > jstack/$p.txt 2>&1 || true
+              fi
+            done
+            pkill -f neoforged || true
+            exit 1
+          fi
+          pkill -f neoforged || true
           wait $GP || true
       - name: Server log
         if: always()

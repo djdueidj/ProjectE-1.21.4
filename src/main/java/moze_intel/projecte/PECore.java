@@ -305,7 +305,13 @@ public class PECore {
 		event.addListener(PECore.rl("emc_update"), new PreparableReloadListener() {
 			@Override
 			public CompletableFuture<Void> reload(PreparationBarrier barrier, ResourceManager manager, Executor backgroundExecutor, Executor gameExecutor) {
-				return CompletableFuture.runAsync(() -> emcUpdateResourceManager = new EmcUpdateData(event.getServerResources(), event.getRegistryAccess(), manager), gameExecutor);
+				return CompletableFuture
+						.supplyAsync(() -> new EmcUpdateData(event.getServerResources(), event.getRegistryAccess(), manager), backgroundExecutor)
+						.thenCompose(barrier::wait)
+						.thenAccept(data -> {
+							emcUpdateResourceManager = data;
+							PECore.LOGGER.debug("Server resources captured for EMC mapping");
+						});
 			}
 		});
 		WorldTransmutationManager.INSTANCE.setReloadContext(event.getRegistryAccess(), event.getConditionContext());
