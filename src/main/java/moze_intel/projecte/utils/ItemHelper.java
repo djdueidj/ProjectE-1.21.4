@@ -3,10 +3,13 @@ package moze_intel.projecte.utils;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -19,6 +22,15 @@ import org.jetbrains.annotations.Nullable;
  * Helpers for Inventories, ItemStacks, Items, and the Ore Dictionary Notice: Please try to keep methods tidy and alphabetically ordered. Thanks!
  */
 public final class ItemHelper {
+
+	/**
+	 * Marks the item as unbreakable. 1.21.4 removed {@code Item#damageItem}, so ProjectE's "never wears out" behavior is expressed through the
+	 * unbreakable data component instead.
+	 */
+	public static Item.Properties unbreakable(Item.Properties properties) {
+		return properties.component(DataComponents.UNBREAKABLE, new Unbreakable(false));
+	}
+
 
 	/**
 	 * Gets an ActionResult based on a type

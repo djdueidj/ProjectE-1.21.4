@@ -34,7 +34,7 @@ public class PEShears extends ShearsItem implements IItemCharge, IBarHelper {
 	private final int numCharges;
 
 	public PEShears(IMatterType matterType, int numCharges, Properties props) {
-		super(props.component(PEDataComponentTypes.CHARGE, 0)
+		super(ItemHelper.unbreakable(props).component(PEDataComponentTypes.CHARGE, 0)
 						.component(PEDataComponentTypes.STORED_EMC, 0L)
 						.component(DataComponents.TOOL, new Tool(List.of(
 								Tool.Rule.minesAndDrops(PETags.Blocks.MINEABLE_WITH_PE_SHEARS, matterType.getSpeed()),
@@ -45,31 +45,6 @@ public class PEShears extends ShearsItem implements IItemCharge, IBarHelper {
 		);
 		this.matterType = matterType;
 		this.numCharges = numCharges;
-	}
-
-	@Override
-	public boolean isEnchantable(@NotNull ItemStack stack) {
-		return false;
-	}
-
-	@Override
-	public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-		return false;
-	}
-
-	@Override
-	public boolean isPrimaryItemFor(@NotNull ItemStack stack, @NotNull Holder<Enchantment> enchantment) {
-		return false;
-	}
-
-	@Override
-	public boolean supportsEnchantment(@NotNull ItemStack stack, @NotNull Holder<Enchantment> enchantment) {
-		return false;
-	}
-
-	@Override
-	public <T extends LivingEntity> int damageItem(@NotNull ItemStack stack, int amount, T entity, @NotNull Consumer<Item> onBroken) {
-		return 0;
 	}
 
 	@Override

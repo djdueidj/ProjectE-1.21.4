@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import org.jetbrains.annotations.NotNull;
+import moze_intel.projecte.utils.ItemHelper;
 
 public class PESword extends SwordItem implements IExtraFunction, IItemCharge, IBarHelper, IHasConditionalAttributes {
 
@@ -34,7 +35,7 @@ public class PESword extends SwordItem implements IExtraFunction, IItemCharge, I
 	private final int numCharges;
 
 	public PESword(IMatterType matterType, int numCharges, int damage, Properties props) {
-		super(matterType, props.attributes(createAttributes(matterType, damage, -2.4F))
+		super(matterType, ItemHelper.unbreakable(props).attributes(createAttributes(matterType, damage, -2.4F))
 				.component(PEDataComponentTypes.CHARGE, 0)
 				.component(PEDataComponentTypes.STORED_EMC, 0L),
 				new Tool(List.of(
@@ -45,31 +46,6 @@ public class PESword extends SwordItem implements IExtraFunction, IItemCharge, I
 		);
 		this.matterType = matterType;
 		this.numCharges = numCharges;
-	}
-
-	@Override
-	public boolean isEnchantable(@NotNull ItemStack stack) {
-		return false;
-	}
-
-	@Override
-	public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-		return false;
-	}
-
-	@Override
-	public boolean isPrimaryItemFor(@NotNull ItemStack stack, @NotNull Holder<Enchantment> enchantment) {
-		return false;
-	}
-
-	@Override
-	public boolean supportsEnchantment(@NotNull ItemStack stack, @NotNull Holder<Enchantment> enchantment) {
-		return false;
-	}
-
-	@Override
-	public <T extends LivingEntity> int damageItem(@NotNull ItemStack stack, int amount, T entity, @NotNull Consumer<Item> onBroken) {
-		return 0;
 	}
 
 	@Override

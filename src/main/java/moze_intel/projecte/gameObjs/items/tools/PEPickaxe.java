@@ -48,37 +48,12 @@ public class PEPickaxe extends PickaxeItem implements IItemCharge, IItemMode<Pic
 	private final int numCharges;
 
 	public PEPickaxe(IMatterType matterType, int numCharges, Properties props) {
-		super(matterType, props.attributes(createAttributes(matterType, 4, -2.8F))
+		super(matterType, ItemHelper.unbreakable(props).attributes(createAttributes(matterType, 4, -2.8F))
 				.component(PEDataComponentTypes.PICKAXE_MODE, PickaxeMode.STANDARD)
 				.component(PEDataComponentTypes.CHARGE, 0)
 		);
 		this.matterType = matterType;
 		this.numCharges = numCharges;
-	}
-
-	@Override
-	public boolean isEnchantable(@NotNull ItemStack stack) {
-		return false;
-	}
-
-	@Override
-	public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-		return false;
-	}
-
-	@Override
-	public boolean isPrimaryItemFor(@NotNull ItemStack stack, @NotNull Holder<Enchantment> enchantment) {
-		return false;
-	}
-
-	@Override
-	public boolean supportsEnchantment(@NotNull ItemStack stack, @NotNull Holder<Enchantment> enchantment) {
-		return false;
-	}
-
-	@Override
-	public <T extends LivingEntity> int damageItem(@NotNull ItemStack stack, int amount, T entity, @NotNull Consumer<Item> onBroken) {
-		return 0;
 	}
 
 	@Override

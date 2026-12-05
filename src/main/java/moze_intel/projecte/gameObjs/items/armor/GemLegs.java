@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -24,7 +24,7 @@ public class GemLegs extends GemArmorBase {
 	private static final Vec3 DOWNWARD_MOVEMENT = new Vec3(0, -0.32F, 0);
 
 	public GemLegs(Properties props) {
-		super(ArmorItem.Type.LEGGINGS, props);
+		super(ArmorType.LEGGINGS, props);
 		NeoForge.EVENT_BUS.addListener(this::onJump);
 	}
 
