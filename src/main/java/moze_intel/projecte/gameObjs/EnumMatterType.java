@@ -32,7 +32,7 @@ public enum EnumMatterType implements StringRepresentable, IMatterType {
 		this.chargeModifier = chargeModifier;
 		this.incorrectBlockForDrops = incorrectBlockForDrops;
 		this.mapColor = mapColor;
-		this.toolMaterial = new ToolMaterial(incorrectBlockForDrops, 1, efficiency, attackDamage, 0,
+		this.toolMaterial = new ToolMaterial(incorrectBlockForDrops, 1, efficiency, attackDamage, 22,
 				TagKey.create(Registries.ITEM, PECore.rl(name)));
 	}
 
