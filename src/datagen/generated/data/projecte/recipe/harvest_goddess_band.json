@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "D": "projecte:dark_matter",
-    "F": "#minecraft:flowers",
+    "F": "#projecte:flowers",
     "I": "projecte:iron_band",
     "S": "#minecraft:saplings"
   },
