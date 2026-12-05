@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -15,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Based on {@link net.minecraft.client.renderer.entity.DragonFireballRenderer}
  */
-public class EntitySpriteRenderer<ENTITY extends Entity> extends EntityRenderer<ENTITY> {
+public class EntitySpriteRenderer<ENTITY extends Entity> extends EntityRenderer<ENTITY, EntityRenderState> {
 
 	private final ResourceLocation texture;
 	private final RenderType renderType;
@@ -33,12 +34,12 @@ public class EntitySpriteRenderer<ENTITY extends Entity> extends EntityRenderer<
 
 	@NotNull
 	@Override
-	public ResourceLocation getTextureLocation(@NotNull ENTITY entity) {
-		return texture;
+	public EntityRenderState createRenderState() {
+		return new EntityRenderState();
 	}
 
 	@Override
-	public void render(@NotNull ENTITY entity, float entityYaw, float partialTick, @NotNull PoseStack matrix, @NotNull MultiBufferSource renderer, int light) {
+	public void render(@NotNull EntityRenderState state, @NotNull PoseStack matrix, @NotNull MultiBufferSource renderer, int light) {
 		matrix.pushPose();
 		matrix.scale(0.5F, 0.5F, 0.5F);
 		matrix.mulPose(entityRenderDispatcher.cameraOrientation());

@@ -15,8 +15,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.fml.loading.FMLEnvironment;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.state.PlayerRenderState;
 
-public class LayerYue extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+public class LayerYue extends RenderLayer<PlayerRenderState, PlayerModel> {
 
 	private static final UUID SIN_UUID = UUID.fromString("5f86012c-ca4b-451a-989c-8fab167af647");
 	private static final UUID CLAR_UUID = UUID.fromString("e5c59746-9cf7-4940-a849-d09e1f1efc13");
@@ -28,16 +30,15 @@ public class LayerYue extends RenderLayer<AbstractClientPlayer, PlayerModel<Abst
 	}
 
 	@Override
-	public void render(@NotNull PoseStack matrix, @NotNull MultiBufferSource renderer, int light, @NotNull AbstractClientPlayer player,
-			float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-		if (player.isInvisible()) {
+	public void render(@NotNull PoseStack matrix, @NotNull MultiBufferSource renderer, int light, @NotNull PlayerRenderState state, float yRot, float xRot) {
+		if (state.isInvisibleToPlayer) {
 			return;
 		}
-		if (!FMLEnvironment.production || SIN_UUID.equals(player.getUUID()) || CLAR_UUID.equals(player.getUUID())) {
+		if (!FMLEnvironment.production || isAuthor(state)) {
 			matrix.pushPose();
 			getParentModel().body.translateAndRotate(matrix);
 			double yShift = -0.498;
-			if (player.isCrouching()) {
+			if (state.isCrouching) {
 				//Only modify where it renders if the player's pose is crouching
 				matrix.mulPose(Axis.XN.rotation(0.5F));
 				yShift = -0.44;
@@ -45,7 +46,7 @@ public class LayerYue extends RenderLayer<AbstractClientPlayer, PlayerModel<Abst
 			matrix.mulPose(Axis.ZP.rotation(Mth.PI));
 			matrix.scale(3, 3, 3);
 			matrix.translate(-0.5, yShift, -0.5);
-			VertexConsumer builder = renderer.getBuffer(PERenderType.YEU_RENDERER.apply(getTextureLocation(player)));
+			VertexConsumer builder = renderer.getBuffer(PERenderType.YEU_RENDERER.apply(getTextureLocation(state)));
 			Pose pose = matrix.last();
 			builder.addVertex(pose, 0, 0, 0).setUv(0, 0).setColor(0, 255, 0, 255);
 			builder.addVertex(pose, 0, 0, 1).setUv(0, 1).setColor(0, 255, 0, 255);
@@ -55,9 +56,20 @@ public class LayerYue extends RenderLayer<AbstractClientPlayer, PlayerModel<Abst
 		}
 	}
 
+	private static boolean isAuthor(@NotNull PlayerRenderState state) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level != null && mc.level.getEntity(state.id) instanceof AbstractClientPlayer player) {
+			return SIN_UUID.equals(player.getUUID()) || CLAR_UUID.equals(player.getUUID());
+		}
+		return false;
+	}
+
 	@NotNull
-	@Override
-	protected ResourceLocation getTextureLocation(AbstractClientPlayer player) {
-		return CLAR_UUID.equals(player.getUUID()) ? HEART_LOC : YUE_LOC;
+	protected ResourceLocation getTextureLocation(@NotNull PlayerRenderState state) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level != null && mc.level.getEntity(state.id) instanceof AbstractClientPlayer player && CLAR_UUID.equals(player.getUUID())) {
+			return HEART_LOC;
+		}
+		return YUE_LOC;
 	}
 }
