@@ -64,6 +64,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jetbrains.annotations.NotNull;
 import moze_intel.projecte.utils.ItemHelper;
 import static moze_intel.projecte.utils.ItemHelper.*;
+import net.minecraft.world.entity.EntityType;
 
 public class Arcana extends ItemPE implements IItemMode<ArcanaMode>, IFireProtector, IExtraFunction, IProjectileShooter, ICapabilityAware, IExposesCurioAttributes {
 
@@ -87,21 +88,12 @@ public class Arcana extends ItemPE implements IItemMode<ArcanaMode>, IFireProtec
 		return this.defaultModifiers.get();
 	}
 
-	@Override
-	public void addAttributes(Multimap<Holder<Attribute>, AttributeModifier> attributes) {
-		attributes.put(NeoForgeMod.CREATIVE_FLIGHT, FLIGHT);
-	}
-
-	@Override
-	public boolean hasCraftingRemainingItem(@NotNull ItemStack stack) {
-		return true;
-	}
-
 	@NotNull
 	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack stack) {
+	public ItemStack getCraftingRemainder(@NotNull ItemStack stack) {
 		return stack.copy();
 	}
+
 
 	private void tick(ItemStack stack, Level level, ServerPlayer player) {
 		if (stack.getOrDefault(PEDataComponentTypes.ACTIVE.get(), false)) {
@@ -189,7 +181,7 @@ public class Arcana extends ItemPE implements IItemMode<ArcanaMode>, IFireProtec
 		Projectile projectile = switch (getMode(stack)) {
 			case ZERO -> {
 				sound = SoundEvents.SNOWBALL_THROW;
-				yield new Snowball(level, player);
+				yield createSnowball(level, player);
 			}
 			case IGNITION -> {
 				sound = PESoundEvents.POWER.get();
@@ -207,6 +199,12 @@ public class Arcana extends ItemPE implements IItemMode<ArcanaMode>, IFireProtec
 			projectile.playSound(sound, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
 		}
 		return true;
+	}
+
+	private static Snowball createSnowball(@NotNull Level level, @NotNull Player player) {
+		Snowball snowball = new Snowball(EntityType.SNOWBALL, level);
+		snowball.setOwner(player);
+		return snowball;
 	}
 
 	@Override

@@ -17,6 +17,8 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.minecraft.world.item.crafting.SmithingTrimRecipe;
+import java.util.Optional;
+import java.util.stream.Stream;
 
 @RecipeTypeMapper(priority = Integer.MIN_VALUE)
 public class FallbackRecipeTypeMapper extends BaseRecipeTypeMapper {
@@ -60,9 +62,9 @@ public class FallbackRecipeTypeMapper extends BaseRecipeTypeMapper {
 			//If the extension of upgrade recipe doesn't override getIngredients (just like vanilla doesn't)
 			// grab the values from the recipe's object itself
 			if (recipe instanceof SmithingTransformRecipe transformRecipe) {
-				return List.of(transformRecipe.base, transformRecipe.addition, transformRecipe.template);
+				return Stream.of(transformRecipe.template, transformRecipe.base, transformRecipe.addition).flatMap(Optional::stream).toList();
 			} else if (recipe instanceof SmithingTrimRecipe trimRecipe) {
-				return List.of(trimRecipe.base, trimRecipe.addition, trimRecipe.template);
+				return Stream.of(trimRecipe.template, trimRecipe.base, trimRecipe.addition).flatMap(Optional::stream).toList();
 			}
 		}
 		return ingredients;
