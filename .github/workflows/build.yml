@@ -25,6 +25,19 @@ jobs:
           name: test-report
           path: build/reports/tests/test
           if-no-files-found: ignore
+      - name: Server smoke test (non blocking)
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          printf 'level-type=minecraft\:flat\nonline-mode=false\n' > run/server.properties
+          timeout 600 ./gradlew runServer --no-daemon --stacktrace || true
+      - name: Server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-log
+          path: run/logs/
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
         with:
