@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.animal.Rabbit.RabbitGroupData;
@@ -56,7 +56,7 @@ public class EntityMobRandomizer extends NoGravityThrowableProjectile {
 				} else {
 					data = null;
 				}
-				EventHooks.finalizeMobSpawn(randomized, level, level.getCurrentDifficultyAt(randomized.blockPosition()), MobSpawnType.CONVERSION, data);
+				EventHooks.finalizeMobSpawn(randomized, level, level.getCurrentDifficultyAt(randomized.blockPosition()), EntitySpawnReason.CONVERSION, data);
 				level.tryAddFreshEntityWithPassengers(randomized);
 				if (randomized.isAddedToLevel()) {
 					randomized.spawnAnim();

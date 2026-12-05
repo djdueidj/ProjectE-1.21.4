@@ -87,7 +87,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import net.minecraft.server.level.ServerExplosion;
+import net.minecraft.world.level.ServerExplosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 
 /**
@@ -539,7 +539,7 @@ public final class WorldHelper {
 			//Figure out what age property this block uses
 			for (Map.Entry<Property<?>, Comparable<?>> entry : state.getValues().entrySet()) {
 				if (entry.getKey().getName().equals("age")) {
-					if (entry.getValue() instanceof IntegerProperty intProperty) {
+					if (entry.getKey() instanceof IntegerProperty intProperty) {
 						//It is a type of property we understand how to handle
 						ageProperty = intProperty;
 					}

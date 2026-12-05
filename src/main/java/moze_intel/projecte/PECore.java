@@ -85,7 +85,7 @@ import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -101,6 +101,9 @@ import net.neoforged.neoforge.registries.callback.ClearCallback;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
 
 @Mod(PECore.MODID)
 public class PECore {
@@ -147,7 +150,7 @@ public class PECore {
 		PEBlockTypes.BLOCK_TYPES.register(modEventBus);
 		PEContainerTypes.CONTAINER_TYPES.register(modEventBus);
 		PECreativeTabs.CREATIVE_TABS.register(modEventBus);
-		PEDataComponentTypes.DATA_COMPONENT_TYPES.get().register(modEventBus);
+		PEDataComponentTypes.DATA_COMPONENT_TYPES.register(modEventBus);
 		PEEntityTypes.ENTITY_TYPES.register(modEventBus);
 		PEItems.ITEMS.register(modEventBus);
 		PENormalizedSimpleStacks.NSS_SERIALIZERS.register(modEventBus);
@@ -280,23 +283,28 @@ public class PECore {
 			SyncFuelMapperPKT fuelPkt = FuelMapper.getSyncPacket();
 			SyncWorldTransmutations transmutationPkt = WorldTransmutationManager.getSyncPacket();
 			for (ServerPlayer player : players) {
-				if (!player.connection.getConnection().isMemoryConnection()) {
+				if (!player.connection.connection.isMemoryConnection()) {
 					PacketDistributor.sendToPlayer(player, pkt, fuelPkt);
 					PacketDistributor.sendToPlayer(player, transmutationPkt);
 				}
 			}
 		} else {
 			ServerPlayer player = event.getPlayer();
-			if (!player.connection.getConnection().isMemoryConnection()) {
+			if (!player.connection.connection.isMemoryConnection()) {
 				PacketDistributor.sendToPlayer(player, SyncEmcPKT.serializeEmcData(player.registryAccess()), FuelMapper.getSyncPacket());
 				PacketDistributor.sendToPlayer(player, WorldTransmutationManager.getSyncPacket());
 			}
 		}
 	}
 
-	private void addReloadListeners(AddReloadListenerEvent event) {
-		event.addListener((ResourceManagerReloadListener) manager -> emcUpdateResourceManager = new EmcUpdateData(event.getServerResources(), event.getRegistryAccess(), manager));
-		event.addListener(WorldTransmutationManager.INSTANCE);
+	private void addReloadListeners(AddServerReloadListenersEvent event) {
+		event.addListener(PECore.rl("emc_update"), new PreparableReloadListener() {
+			@Override
+			public CompletableFuture<Void> reload(PreparationBarrier barrier, ResourceManager manager, Executor backgroundExecutor, Executor gameExecutor) {
+				return CompletableFuture.runAsync(() -> emcUpdateResourceManager = new EmcUpdateData(event.getServerResources(), event.getRegistryAccess(), manager), gameExecutor);
+			}
+		});
+		event.addListener(PECore.rl("world_transmutation"), WorldTransmutationManager.INSTANCE);
 	}
 
 	private void registerCommands(RegisterCommandsEvent event) {
@@ -332,7 +340,7 @@ public class PECore {
 	}
 
 	private void modifyRegistries(ModifyRegistriesEvent event) {
-		BuiltInRegistries.BLOCK.addCallback((ClearCallback<Block>) (registry, full) -> WorldHelper.clearCachedAgeProperties());
+		event.getRegistry(Registries.BLOCK).addCallback((ClearCallback<Block>) (registry, full) -> WorldHelper.clearCachedAgeProperties());
 	}
 
 	private record EmcUpdateData(ReloadableServerResources serverResources, RegistryAccess registryAccess, ResourceManager resourceManager) {
