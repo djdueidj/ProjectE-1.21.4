@@ -87,7 +87,7 @@ public class TransmutationStone extends DirectionalBlock implements SimpleWaterl
 		if (!level.isClientSide) {
 			player.openMenu(new ContainerProvider(), b -> b.writeBoolean(false));
 		}
-		return InteractionResult.sidedSuccess(level.isClientSide);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Nullable

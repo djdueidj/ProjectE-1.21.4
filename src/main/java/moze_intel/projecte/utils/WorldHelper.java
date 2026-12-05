@@ -719,7 +719,7 @@ public final class WorldHelper {
 				return InteractionResult.PASS;
 			}
 		}
-		return InteractionResult.sidedSuccess(level.isClientSide);
+		return InteractionResult.SUCCESS;
 	}
 
 	/**

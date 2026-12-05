@@ -63,7 +63,7 @@ public class BlackHoleBand extends PEToggleItem implements IAlchBagItem, IAlchCh
 				if (sound.isPresent()) {
 					player.level().playSound(null, player.getX(), player.getY(), player.getZ(), sound.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
 				}
-				return InteractionResult.sidedSuccess(level.isClientSide);
+				return InteractionResult.SUCCESS;
 			}
 		}
 		return InteractionResult.PASS;
@@ -75,7 +75,7 @@ public class BlackHoleBand extends PEToggleItem implements IAlchBagItem, IAlchCh
 		ItemStack stack = player.getItemInHand(hand);
 		InteractionResult result = tryPickupFluid(level, player, stack);
 		if (!result.consumesAction() && changeMode(player, stack, hand)) {
-			result = InteractionResult.sidedSuccess(level.isClientSide);
+			result = InteractionResult.SUCCESS;
 		}
 		return ItemHelper.actionResultFromType(result, stack);
 	}

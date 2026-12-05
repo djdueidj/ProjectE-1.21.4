@@ -35,14 +35,14 @@ public class PESword extends SwordItem implements IExtraFunction, IItemCharge, I
 	private final int numCharges;
 
 	public PESword(IMatterType matterType, int numCharges, int damage, Properties props) {
-		super(matterType, ItemHelper.unbreakable(props).attributes(createAttributes(matterType, damage, -2.4F))
-				.component(PEDataComponentTypes.CHARGE.get(), 0)
-				.component(PEDataComponentTypes.STORED_EMC.get(), 0L),
-				new Tool(List.of(
+		super(matterType.asToolMaterial(), damage, -2.4F, ItemHelper.unbreakable(props)
+				.component(DataComponents.TOOL, new Tool(List.of(
 						Tool.Rule.deniesDrops(matterType.getIncorrectBlocksForDrops()),
 						Tool.Rule.minesAndDrops(PETags.Blocks.MINEABLE_WITH_PE_SWORD, matterType.getSpeed()),
 						Tool.Rule.overrideSpeed(BlockTags.SWORD_EFFICIENT, 1.5F)
-				), 1.0F, 2)
+				), 1.0F, 2))
+				.component(PEDataComponentTypes.CHARGE.get(), 0)
+				.component(PEDataComponentTypes.STORED_EMC.get(), 0L)
 		);
 		this.matterType = matterType;
 		this.numCharges = numCharges;

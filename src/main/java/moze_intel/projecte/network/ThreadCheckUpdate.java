@@ -15,6 +15,7 @@ import net.neoforged.fml.loading.FMLConfig.ConfigValue;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforgespi.language.IModInfo;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import moze_intel.projecte.utils.PlayerHelper;
 
 @EventBusSubscriber(modid = PECore.MODID, value = Dist.CLIENT)
 public class ThreadCheckUpdate extends Thread {
@@ -63,9 +64,9 @@ public class ThreadCheckUpdate extends Thread {
 	public static void worldLoad(EntityJoinLevelEvent evt) {
 		if (evt.getEntity() instanceof LocalPlayer player && target != null && !hasSentMessage) {
 			hasSentMessage = true;
-			player.sendSystemMessage(PELang.UPDATE_AVAILABLE.translate(target));
-			player.sendSystemMessage(PELang.UPDATE_GET_IT.translate());
-			player.sendSystemMessage(TextComponentUtil.build(new ClickEvent(ClickEvent.Action.OPEN_URL, curseURL), curseURL));
+			PlayerHelper.sendPlayerMessage(player, PELang.UPDATE_AVAILABLE.translate(target));
+			PlayerHelper.sendPlayerMessage(player, PELang.UPDATE_GET_IT.translate());
+			PlayerHelper.sendPlayerMessage(player, TextComponentUtil.build(new ClickEvent(ClickEvent.Action.OPEN_URL, curseURL), curseURL));
 		}
 	}
 }

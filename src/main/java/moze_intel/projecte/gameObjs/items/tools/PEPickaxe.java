@@ -47,7 +47,7 @@ public class PEPickaxe extends PickaxeItem implements IItemCharge, IItemMode<Pic
 	private final int numCharges;
 
 	public PEPickaxe(IMatterType matterType, int numCharges, Properties props) {
-		super(matterType, ItemHelper.unbreakable(props).attributes(createAttributes(matterType, 4, -2.8F))
+		super(matterType.asToolMaterial(), 4, -2.8F, ItemHelper.unbreakable(props)
 				.component(PEDataComponentTypes.PICKAXE_MODE.get(), PickaxeMode.STANDARD)
 				.component(PEDataComponentTypes.CHARGE.get(), 0)
 		);

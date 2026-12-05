@@ -36,6 +36,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+import moze_intel.projecte.utils.PlayerHelper;
 
 public class DiviningRod extends ItemPE implements IItemMode<DiviningMode> {
 
@@ -103,13 +104,13 @@ public class DiviningRod extends ItemPE implements IItemMode<DiviningMode> {
 		if (numBlocks == 0) {
 			return InteractionResult.FAIL;
 		}
-		player.sendSystemMessage(PELang.DIVINING_AVG_EMC.translate(numBlocks, totalEmc / numBlocks));
+		PlayerHelper.sendPlayerMessage(player, PELang.DIVINING_AVG_EMC.translate(numBlocks, totalEmc / numBlocks));
 		if (this == PEItems.MEDIUM_DIVINING_ROD.get() || this == PEItems.HIGH_DIVINING_ROD.get()) {
 			emcValues.sort(LongComparators.OPPOSITE_COMPARATOR);
-			player.sendSystemMessage(PELang.DIVINING_SECOND_MAX.translate(getOrDefault(emcValues, 0)));
+			PlayerHelper.sendPlayerMessage(player, PELang.DIVINING_SECOND_MAX.translate(getOrDefault(emcValues, 0)));
 			if (this == PEItems.HIGH_DIVINING_ROD.get()) {
-				player.sendSystemMessage(PELang.DIVINING_SECOND_MAX.translate(getOrDefault(emcValues, 1)));
-				player.sendSystemMessage(PELang.DIVINING_THIRD_MAX.translate(getOrDefault(emcValues, 2)));
+				PlayerHelper.sendPlayerMessage(player, PELang.DIVINING_SECOND_MAX.translate(getOrDefault(emcValues, 1)));
+				PlayerHelper.sendPlayerMessage(player, PELang.DIVINING_THIRD_MAX.translate(getOrDefault(emcValues, 2)));
 			}
 		}
 		return InteractionResult.CONSUME;

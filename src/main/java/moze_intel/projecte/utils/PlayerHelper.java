@@ -11,6 +11,7 @@ import moze_intel.projecte.integration.IntegrationHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,6 +41,16 @@ import net.neoforged.neoforge.items.IItemHandler;
  * Helper class for player-related methods. Notice: Please try to keep methods tidy and alphabetically ordered. Thanks!
  */
 public final class PlayerHelper {
+
+	/**
+	 * 1.21.4 moved {@code sendSystemMessage} from Player down to ServerPlayer.
+	 */
+	public static void sendPlayerMessage(Player player, Component message) {
+		if (player instanceof ServerPlayer serverPlayer) {
+			serverPlayer.sendSystemMessage(message);
+		}
+	}
+
 
 	public final static ObjectiveCriteria SCOREBOARD_EMC = new ReadOnlyScoreCriteria(PECore.MODID + ":emc_score");
 

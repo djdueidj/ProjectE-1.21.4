@@ -139,7 +139,7 @@ public class Pedestal extends Block implements SimpleWaterloggedBlock, PEEntityB
 				pedestal.getInventory().setStackInSlot(0, stack.split(1));
 			}
 		}
-		return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		return ItemInteractionResult.SUCCESS;
 	}
 
 	// [VanillaCopy] Adapted from NoteBlock

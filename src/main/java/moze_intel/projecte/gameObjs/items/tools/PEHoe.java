@@ -24,7 +24,7 @@ public class PEHoe extends HoeItem implements IItemCharge, IBarHelper {
 	private final int numCharges;
 
 	public PEHoe(IMatterType matterType, int numCharges, Properties props) {
-		super(matterType, ItemHelper.unbreakable(props).attributes(createAttributes(matterType, -matterType.getAttackDamageBonus(), matterType.getMatterTier()))
+		super(matterType.asToolMaterial(), -matterType.getAttackDamageBonus(), -3.0F, ItemHelper.unbreakable(props)
 				.component(PEDataComponentTypes.CHARGE.get(), 0)
 				.component(PEDataComponentTypes.STORED_EMC.get(), 0L)
 		);

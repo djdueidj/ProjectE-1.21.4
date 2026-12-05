@@ -23,8 +23,8 @@ public abstract class PETool extends DiggerItem implements IItemCharge, IBarHelp
 	protected final IMatterType matterType;
 	private final int numCharges;
 
-	public PETool(IMatterType matterType, TagKey<Block> blocks, int numCharges, Properties props) {
-		super(matterType, blocks, ItemHelper.unbreakable(props).component(PEDataComponentTypes.CHARGE.get(), 0)
+	public PETool(IMatterType matterType, TagKey<Block> blocks, int numCharges, float attackDamage, float attackSpeed, Properties props) {
+		super(matterType.asToolMaterial(), blocks, attackDamage, attackSpeed, ItemHelper.unbreakable(props).component(PEDataComponentTypes.CHARGE.get(), 0)
 				.component(PEDataComponentTypes.STORED_EMC.get(), 0L)
 		);
 		this.matterType = matterType;

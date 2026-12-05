@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.loading.FMLEnvironment;
 import org.jetbrains.annotations.NotNull;
+import moze_intel.projecte.utils.PlayerHelper;
 
 public class GemFeet extends GemArmorBase {
 
@@ -64,7 +65,7 @@ public class GemFeet extends GemArmorBase {
 	public static void toggleStepAssist(ItemStack boots, Player player) {
 		boolean oldValue = isStepAssist(boots);
 		boots.set(PEDataComponentTypes.STEP_ASSIST.get(), !oldValue);
-		player.sendSystemMessage(getComponent(!oldValue));
+		PlayerHelper.sendPlayerMessage(player, getComponent(!oldValue));
 	}
 
 	private static boolean isJumpPressed(Player player) {

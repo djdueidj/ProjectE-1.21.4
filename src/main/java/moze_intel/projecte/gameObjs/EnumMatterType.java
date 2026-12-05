@@ -3,9 +3,12 @@ package moze_intel.projecte.gameObjs;
 import com.mojang.serialization.Codec;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.MapColor;
+import moze_intel.projecte.PECore;
 import org.jetbrains.annotations.NotNull;
 
 public enum EnumMatterType implements StringRepresentable, IMatterType {
@@ -20,6 +23,7 @@ public enum EnumMatterType implements StringRepresentable, IMatterType {
 	private final float efficiency;
 	private final float chargeModifier;
 	private final MapColor mapColor;
+	private final ToolMaterial toolMaterial;
 
 	EnumMatterType(String name, float attackDamage, float efficiency, float chargeModifier, TagKey<Block> incorrectBlockForDrops, MapColor mapColor) {
 		this.name = name;
@@ -28,6 +32,14 @@ public enum EnumMatterType implements StringRepresentable, IMatterType {
 		this.chargeModifier = chargeModifier;
 		this.incorrectBlockForDrops = incorrectBlockForDrops;
 		this.mapColor = mapColor;
+		this.toolMaterial = new ToolMaterial(incorrectBlockForDrops, 1, efficiency, attackDamage, 0,
+				TagKey.create(Registries.ITEM, PECore.rl(name)));
+	}
+
+	@NotNull
+	@Override
+	public ToolMaterial asToolMaterial() {
+		return toolMaterial;
 	}
 
 	@NotNull
@@ -41,10 +53,6 @@ public enum EnumMatterType implements StringRepresentable, IMatterType {
 		return getSerializedName();
 	}
 
-	@Override
-	public int getUses() {
-		return 0;
-	}
 
 	@Override
 	public float getChargeModifier() {
@@ -67,16 +75,8 @@ public enum EnumMatterType implements StringRepresentable, IMatterType {
 		return incorrectBlockForDrops;
 	}
 
-	@Override
-	public int getEnchantmentValue() {
-		return 0;
-	}
 
 	@NotNull
-	@Override
-	public Ingredient getRepairIngredient() {
-		return Ingredient.EMPTY;
-	}
 
 	public MapColor getMapColor() {
 		return mapColor;

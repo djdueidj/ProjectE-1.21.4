@@ -10,6 +10,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import moze_intel.projecte.utils.PlayerHelper;
 
 public interface IItemMode<MODE extends Enum<MODE> & IModeEnum<MODE>> extends IModeChanger<MODE> {
 
@@ -29,7 +30,7 @@ public interface IItemMode<MODE extends Enum<MODE> & IModeEnum<MODE>> extends IM
 		MODE newMode = mode.next(stack);
 		if (mode != newMode) {
 			stack.set(getDataComponentType(), newMode);
-			player.sendSystemMessage(getModeSwitchEntry().translate(newMode));
+			PlayerHelper.sendPlayerMessage(player, getModeSwitchEntry().translate(newMode));
 			return true;
 		}
 		//If we have no modes, or we are set to the only mode fail

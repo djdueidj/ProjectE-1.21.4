@@ -34,7 +34,7 @@ import org.jetbrains.annotations.NotNull;
 public class PEMorningStar extends PETool implements IItemMode<PickaxeMode>, IHasConditionalAttributes {
 
 	public PEMorningStar(IMatterType matterType, int numCharges, Properties props) {
-		super(matterType, PETags.Blocks.MINEABLE_WITH_PE_MORNING_STAR, numCharges, props.attributes(createAttributes(matterType, 16, -3))
+		super(matterType, PETags.Blocks.MINEABLE_WITH_PE_MORNING_STAR, numCharges, 16, -3, ItemHelper.unbreakable(props)
 				.component(PEDataComponentTypes.PICKAXE_MODE.get(), PickaxeMode.STANDARD)
 		);
 	}

@@ -91,7 +91,7 @@ public record KeyPressPKT(PEKeybind key) implements IPEPacket {
 					} else if (hand == InteractionHand.MAIN_HAND && isSafe(stack) && GemArmorBase.hasAnyPiece(player)) {
 						player.setData(PEAttachmentTypes.GEM_ARMOR_STATE, !player.getData(PEAttachmentTypes.GEM_ARMOR_STATE));
 						ILangEntry langEntry = player.getData(PEAttachmentTypes.GEM_ARMOR_STATE) ? PELang.GEM_ACTIVATE : PELang.GEM_DEACTIVATE;
-						player.sendSystemMessage(langEntry.translate());
+						PlayerHelper.sendPlayerMessage(player, langEntry.translate());
 						return;
 					}
 				}

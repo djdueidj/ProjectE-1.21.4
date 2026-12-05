@@ -49,6 +49,7 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.world.InteractionResult;
 import moze_intel.projecte.utils.ItemHelper;
+import moze_intel.projecte.utils.PlayerHelper;
 
 public class TimeWatch extends PEToggleItem implements IPedestalItem, IItemCharge, IBarHelper {
 
@@ -67,11 +68,11 @@ public class TimeWatch extends PEToggleItem implements IPedestalItem, IItemCharg
 		ItemStack stack = player.getItemInHand(hand);
 		if (!level.isClientSide) {
 			if (!ProjectEConfig.server.items.enableTimeWatch.get()) {
-				player.sendSystemMessage(PELang.TIME_WATCH_DISABLED.translate());
+				PlayerHelper.sendPlayerMessage(player, PELang.TIME_WATCH_DISABLED.translate());
 				return interactionFail(stack);
 			}
 			stack.update(PEDataComponentTypes.TIME_WATCH_MODE.get(), TimeWatchMode.OFF, TimeWatchMode::next);
-			player.sendSystemMessage(PELang.TIME_WATCH_MODE_SWITCH.translate(getTimeName(stack)));
+			PlayerHelper.sendPlayerMessage(player, PELang.TIME_WATCH_MODE_SWITCH.translate(getTimeName(stack)));
 		}
 		return interactionSuccess(stack);
 	}

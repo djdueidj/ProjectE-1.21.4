@@ -27,7 +27,7 @@ public class PEAxe extends AxeItem implements IItemCharge, IBarHelper {
 	private final int numCharges;
 
 	public PEAxe(IMatterType matterType, int numCharges, Properties props) {
-		super(matterType, ItemHelper.unbreakable(props).attributes(createAttributes(matterType, 5, -3))
+		super(matterType.asToolMaterial(), 5, -3, ItemHelper.unbreakable(props)
 				.component(PEDataComponentTypes.CHARGE.get(), 0)
 				.component(PEDataComponentTypes.STORED_EMC.get(), 0L)
 		);

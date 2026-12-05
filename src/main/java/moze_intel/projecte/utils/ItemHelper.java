@@ -16,7 +16,6 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import moze_intel.projecte.utils.ItemHelper;
 
 /**
  * Helpers for Inventories, ItemStacks, Items, and the Ore Dictionary Notice: Please try to keep methods tidy and alphabetically ordered. Thanks!
@@ -60,12 +59,8 @@ public final class ItemHelper {
 	 * Gets an ActionResult based on a type
 	 */
 	public static InteractionResult actionResultFromType(InteractionResult type, ItemStack stack) {
-		return switch (type) {
-			case SUCCESS -> interactionSuccess(stack);
-			case CONSUME -> interactionConsume(stack);
-			case FAIL -> interactionFail(stack);
-			default -> interactionPass(stack);
-		};
+		//1.21.4 turned InteractionResult into a sealed interface, so the value can be passed straight through
+		return type;
 	}
 
 	/**

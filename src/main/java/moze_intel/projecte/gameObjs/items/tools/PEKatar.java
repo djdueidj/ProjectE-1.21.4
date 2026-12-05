@@ -50,7 +50,7 @@ import org.jetbrains.annotations.NotNull;
 public class PEKatar extends PETool implements IItemMode<KatarMode>, IExtraFunction, IHasConditionalAttributes {
 
 	public PEKatar(IMatterType matterType, int numCharges, Properties props) {
-		super(matterType, PETags.Blocks.MINEABLE_WITH_PE_KATAR, numCharges, props.attributes(createAttributes(matterType, 19, -2.4F))
+		super(matterType, PETags.Blocks.MINEABLE_WITH_PE_KATAR, numCharges, 19, -2.4F, ItemHelper.unbreakable(props)
 				.component(PEDataComponentTypes.KATAR_MODE.get(), KatarMode.SLAY_HOSTILE)
 		);
 	}
@@ -175,7 +175,7 @@ public class PEKatar extends PETool implements IItemMode<KatarMode>, IExtraFunct
 					}
 					entity.gameEvent(GameEvent.SHEAR, player);
 				}
-				return InteractionResult.sidedSuccess(level.isClientSide);
+				return InteractionResult.SUCCESS;
 			}
 		}
 		return InteractionResult.PASS;
