@@ -61,7 +61,7 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 			// mapper would fail as well due to it being an invalid recipe
 			return true;
 		}
-		ResourceLocation recipeID = recipeHolder.id();
+		ResourceLocation recipeID = recipeHolder.id().location();
 		Object2IntMap<NormalizedSimpleStack> ingredientMap = new Object2IntOpenHashMap<>();
 		for (Ingredient recipeItem : ingredientsChecked) {
 			if (recipeItem.isEmpty()) {
@@ -208,7 +208,7 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 		try {
 			return getIngredients(recipeHolder.value());
 		} catch (Exception e) {
-			ResourceLocation recipeID = recipeHolder.id();
+			ResourceLocation recipeID = recipeHolder.id().location();
 			PECore.LOGGER.error(LogUtils.FATAL_MARKER, "Error mapping recipe {}. Failed to get ingredients. Please report this to {}.", recipeID, recipeID.getNamespace(), e);
 		}
 		return null;

@@ -16,6 +16,7 @@ import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.animal.Rabbit.Variant;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.EntitySpawnReason;
 
 public class EntityRandomizerHelper {
 
@@ -52,7 +53,7 @@ public class EntityRandomizerHelper {
 			//If the type is identical return null so that nothing happens
 			return null;
 		}
-		Entity newEntity = newType.create(level);
+		Entity newEntity = newType.create(level, EntitySpawnReason.MOB_SUMMONED);
 		if (newEntity instanceof Mob) {
 			return (Mob) newEntity;
 		} else if (newEntity != null) {

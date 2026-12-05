@@ -74,7 +74,7 @@ public class TransmutationOffline {
 					RegistryOps<Tag> serializationContext = server.registryAccess().createSerializationContext(NbtOps.INSTANCE);
 					DataResult<KnowledgeAttachment> result = KnowledgeAttachment.CODEC.parse(serializationContext, knowledgeData);
 					if (result.result().isPresent()) {
-						cachedKnowledgeProviders.put(playerUUID, immutableView(result.getOrThrow()));
+						cachedKnowledgeProviders.put(playerUUID, immutableView(result.result().orElseThrow()));
 						PECore.debugLog("Caching offline data for UUID: {}", playerUUID);
 						return true;
 					} else {

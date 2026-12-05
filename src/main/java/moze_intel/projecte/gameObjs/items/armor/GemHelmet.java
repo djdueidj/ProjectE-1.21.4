@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.entity.EntitySpawnReason;
 
 public class GemHelmet extends GemArmorBase {
 
@@ -82,7 +83,7 @@ public class GemHelmet extends GemArmorBase {
 			if (strikeResult.getType() != HitResult.Type.MISS) {
 				BlockPos strikePos = strikeResult.getBlockPos();
 				Level level = player.level();
-				LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
+				LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
 				if (lightning != null) {
 					lightning.moveTo(strikePos.getCenter());
 					lightning.setCause((ServerPlayer) player);

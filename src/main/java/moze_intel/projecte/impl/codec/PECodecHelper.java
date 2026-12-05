@@ -182,7 +182,7 @@ public class PECodecHelper implements IPECodecHelper {
 			return;
 		}
 		try (Writer writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
-			PRETTY_GSON.toJson(result.getOrThrow(), writer);
+			PRETTY_GSON.toJson(result.result().orElseThrow(), writer);
 		} catch (IOException e) {
 			PECore.LOGGER.error("Failed to write {} file: {}", fileDescription, path, e);
 		}

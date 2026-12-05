@@ -73,7 +73,7 @@ public class WorldTransmutationManager extends SimpleJsonResourceReloadListener 
 			ResourceLocation file = entry.getKey();//<domain>:foo/bar
 			DataResult<Optional<WithConditions<WorldTransmutationFile>>> result = WorldTransmutationFile.CONDITIONAL_CODEC.parse(registryOps, entry.getValue());
 			if (result.result().isPresent()) {
-				Optional<WithConditions<WorldTransmutationFile>> decoded = result.getOrThrow();
+				Optional<WithConditions<WorldTransmutationFile>> decoded = result.result();
 				if (decoded.isPresent()) {
 					for (IWorldTransmutation transmutation : decoded.get().carrier().transmutations()) {
 						SequencedSet<IWorldTransmutation> transmutations = builder.computeIfAbsent(transmutation.origin().value(), SET_BUILDER);

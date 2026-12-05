@@ -131,7 +131,7 @@ public class ShowBagCMD {
 					RegistryOps<Tag> serializationContext = server.registryAccess().createSerializationContext(NbtOps.INSTANCE);
 					DataResult<AlchemicalBagAttachment> result = AlchemicalBagAttachment.CODEC.parse(serializationContext, bagData);
 					if (result.result().isPresent()) {
-						return result.getOrThrow().getBag(color);
+						return result.result().orElseThrow().getBag(color);
 					}
 				}
 			} catch (IOException e) {

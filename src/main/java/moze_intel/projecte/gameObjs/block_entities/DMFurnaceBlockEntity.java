@@ -457,7 +457,7 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 	public void setRecipeUsed(@Nullable RecipeHolder<?> recipeHolder) {
 		//[VanillaCopy] AbstractFurnaceBlockEntity
 		if (recipeHolder != null) {
-			this.recipesUsed.addTo(recipeHolder.id(), 1);
+			this.recipesUsed.addTo(recipeHolder.id().location(), 1);
 		}
 	}
 

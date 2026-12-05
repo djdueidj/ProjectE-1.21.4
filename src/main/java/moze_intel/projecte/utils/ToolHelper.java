@@ -71,6 +71,7 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.EntitySpawnReason;
 
 public class ToolHelper {
 
@@ -460,7 +461,7 @@ public class ToolHelper {
 				}
 			}
 			if (!level.isClientSide && Math.random() < 0.01) {
-				Entity e = ent.getType().create(level);
+				Entity e = ent.getType().create(level, EntitySpawnReason.MOB_SUMMONED);
 				if (e != null) {
 					e.setPos(ent.getX(), ent.getY(), ent.getZ());
 					if (e instanceof Mob mob) {

@@ -17,6 +17,7 @@ import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.entity.EntitySpawnReason;
 
 public class EntitySWRGProjectile extends NoGravityThrowableProjectile {
 
@@ -54,7 +55,7 @@ public class EntitySWRGProjectile extends NoGravityThrowableProjectile {
 			ItemStack found = PlayerHelper.findFirstItem(player, fromArcana ? PEItems.ARCANA_RING : PEItems.SWIFTWOLF_RENDING_GALE);
 			if (!found.isEmpty() && ItemPE.consumeFuel(player, found, 768, true)) {
 				BlockPos pos = result.getBlockPos();
-				LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level());
+				LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level(), EntitySpawnReason.TRIGGERED);
 				if (lightning != null) {
 					lightning.moveTo(pos.getCenter());
 					lightning.setCause(player);
@@ -62,7 +63,7 @@ public class EntitySWRGProjectile extends NoGravityThrowableProjectile {
 				}
 				if (level().isThundering()) {
 					for (int i = 0; i < 3; i++) {
-						LightningBolt bonus = EntityType.LIGHTNING_BOLT.create(level());
+						LightningBolt bonus = EntityType.LIGHTNING_BOLT.create(level(), EntitySpawnReason.TRIGGERED);
 						if (bonus != null) {
 							bonus.moveTo(pos.getX() + 0.5 + level().random.nextGaussian(), pos.getY() + 0.5 + level().random.nextGaussian(),
 									pos.getZ() + 0.5 + level().random.nextGaussian());
