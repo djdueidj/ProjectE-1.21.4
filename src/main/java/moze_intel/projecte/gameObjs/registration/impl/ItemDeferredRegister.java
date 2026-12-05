@@ -14,6 +14,7 @@ import moze_intel.projecte.api.capabilities.item.IPedestalItem;
 import moze_intel.projecte.api.capabilities.item.IProjectileShooter;
 import moze_intel.projecte.gameObjs.items.ICapabilityAware;
 import moze_intel.projecte.gameObjs.registration.PEDeferredRegister;
+import moze_intel.projecte.gameObjs.registration.RegistryIds;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
@@ -95,7 +96,7 @@ public class ItemDeferredRegister extends PEDeferredRegister<Item> {
 	}
 
 	public <ITEM extends Item> ItemRegistryObject<ITEM> register(String name, Function<Item.Properties, ITEM> sup, UnaryOperator<Item.Properties> propertyModifier) {
-		return register(name, () -> sup.apply(propertyModifier.apply(new Item.Properties())));
+		return register(name, () -> sup.apply(propertyModifier.apply(RegistryIds.itemProps())));
 	}
 
 	@NotNull
@@ -106,6 +107,10 @@ public class ItemDeferredRegister extends PEDeferredRegister<Item> {
 	}
 
 	private static class NoDurabilityItemProperties extends Item.Properties {
+
+		private NoDurabilityItemProperties() {
+			setId(RegistryIds.itemKey());
+		}
 
 		@NotNull
 		@Override

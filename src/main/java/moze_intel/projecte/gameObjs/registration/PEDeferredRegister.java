@@ -34,7 +34,22 @@ public class PEDeferredRegister<T> extends DeferredRegister<T> {
 	@Override
 	@SuppressWarnings("unchecked")
 	public <I extends T> PEDeferredHolder<T, I> register(@NotNull String name, @NotNull Supplier<? extends I> sup) {
-		return (PEDeferredHolder<T, I>) super.register(name, sup);
+		return (PEDeferredHolder<T, I>) super.register(name, identified(this, name, sup));
+	}
+
+	/**
+	 * Binds the id of the entry being created so that item/block properties can resolve their registry id.
+	 */
+	@NotNull
+	public static <I> Supplier<I> identified(@NotNull DeferredRegister<?> register, @NotNull String name, @NotNull Supplier<? extends I> supplier) {
+		return () -> {
+			RegistryIds.push(register.getRegistryKey(), ResourceLocation.fromNamespaceAndPath(register.getNamespace(), name));
+			try {
+				return supplier.get();
+			} finally {
+				RegistryIds.pop();
+			}
+		};
 	}
 
 	@NotNull
