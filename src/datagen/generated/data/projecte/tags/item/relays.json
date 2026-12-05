@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "projecte:relay_mk1",
     "projecte:relay_mk2",

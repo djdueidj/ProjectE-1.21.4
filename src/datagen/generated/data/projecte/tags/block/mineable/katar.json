@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "#c:mineable/katar",
     "#minecraft:mineable/axe",

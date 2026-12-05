@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "minecraft:debug_stick",
     "minecraft:knowledge_book",

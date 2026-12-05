@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "#c:mineable/hammer",
     "#minecraft:mineable/pickaxe"

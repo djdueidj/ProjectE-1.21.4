@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "remove": [
     "projecte:dm_chestplate",
     "projecte:rm_chestplate",
