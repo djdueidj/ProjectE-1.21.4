@@ -8,6 +8,7 @@ import moze_intel.projecte.utils.ItemHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 public final class SlotPredicates {
 
@@ -26,7 +27,7 @@ public final class SlotPredicates {
 	// slotrelayinput
 	public static final Predicate<ItemStack> RELAY_INV = input -> EMC_HOLDER.test(input) || HAS_EMC.test(input);
 
-	public static final Predicate<ItemStack> FURNACE_FUEL = input -> EMC_HOLDER.test(input) || input.getBurnTime(RecipeType.SMELTING) > 0;
+	public static final Predicate<ItemStack> FURNACE_FUEL = input -> EMC_HOLDER.test(input) || input.getItem().builtInRegistryHolder().getData(NeoForgeDataMaps.FURNACE_FUELS) != null;
 
 	public static final Predicate<ItemStack> MERCURIAL_TARGET = input -> {
 		if (input.isEmpty()) {

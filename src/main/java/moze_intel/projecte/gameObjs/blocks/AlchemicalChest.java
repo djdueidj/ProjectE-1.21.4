@@ -67,7 +67,7 @@ public class AlchemicalChest extends BlockDirection implements SimpleWaterlogged
 	@Override
 	@Deprecated
 	public RenderShape getRenderShape(@NotNull BlockState state) {
-		return RenderShape.ENTITYBLOCK_ANIMATED;
+		return RenderShape.INVISIBLE;
 	}
 
 	@NotNull
@@ -81,7 +81,7 @@ public class AlchemicalChest extends BlockDirection implements SimpleWaterlogged
 		if (chest != null) {
 			player.openMenu(chest, pos);
 			player.awardStat(Stats.OPEN_CHEST);
-			PiglinAi.angerNearbyPiglins(player, true);
+			PiglinAi.angerNearbyPiglins((ServerLevel) level, player, true);
 		}
 		return InteractionResult.CONSUME;
 	}

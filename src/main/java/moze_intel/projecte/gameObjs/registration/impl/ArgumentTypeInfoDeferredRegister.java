@@ -28,7 +28,6 @@ public class ArgumentTypeInfoDeferredRegister extends PEDeferredRegister<Argumen
 
 	public <TYPE extends ArgumentType<?>> ArgumentTypeInfoRegistryObject<TYPE> register(String name, Class<TYPE> argumentClass,
 			Supplier<ArgumentTypeInfo<TYPE, ? extends ArgumentTypeInfo.Template<TYPE>>> sup) {
-		return (ArgumentTypeInfoRegistryObject<TYPE>) super.<ArgumentTypeInfo<TYPE, ? extends Template<TYPE>>>register(name,
-				() -> ArgumentTypeInfos.registerByClass(argumentClass, sup.get()));
+		return (ArgumentTypeInfoRegistryObject<TYPE>) (Object) super.<ArgumentTypeInfo<TYPE, ? extends Template<TYPE>>>register(name, sup);
 	}
 }

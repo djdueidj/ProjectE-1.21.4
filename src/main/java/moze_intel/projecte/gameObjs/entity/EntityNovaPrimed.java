@@ -44,8 +44,4 @@ public abstract class EntityNovaPrimed extends PrimedTnt {
 		WorldHelper.createNovaExplosion(level(), this, getX(), getY(), getZ(), getExplosionPower());
 	}
 
-	@Override
-	public ItemStack getPickedResult(@NotNull HitResult target) {
-		return new ItemStack(getBlock());
-	}
 }

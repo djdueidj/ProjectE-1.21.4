@@ -27,7 +27,6 @@ public abstract class AbstractCondenserScreen<T extends CondenserContainer> exte
 
 	@Override
 	protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int x, int y) {
-		RenderSystem.setShader(GameRenderer::getPositionTexShader);
 		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 		RenderSystem.setShaderTexture(0, getTexture());
 

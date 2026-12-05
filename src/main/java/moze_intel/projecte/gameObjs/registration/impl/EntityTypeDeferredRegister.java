@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.resources.ResourceKey;
 
 public class EntityTypeDeferredRegister extends PEDeferredRegister<EntityType<?>> {
 
@@ -19,7 +20,7 @@ public class EntityTypeDeferredRegister extends PEDeferredRegister<EntityType<?>
 
 	public <ENTITY extends Entity> EntityTypeRegistryObject<ENTITY> registerBuilder(String name, Supplier<EntityType.Builder<ENTITY>> builder,
 			UnaryOperator<EntityType.Builder<ENTITY>> modifier) {
-		return (EntityTypeRegistryObject<ENTITY>) register(name, rl -> modifier.apply(builder.get()).build(rl.getPath()));
+		return (EntityTypeRegistryObject<ENTITY>) (Object) register(name, rl -> modifier.apply(builder.get()).build(ResourceKey.create(Registries.ENTITY_TYPE, rl)));
 	}
 
 	public <ENTITY extends Entity> EntityTypeRegistryObject<ENTITY> registerMisc(String name, EntityType.EntityFactory<ENTITY> factory,

@@ -26,6 +26,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class PEShears extends ShearsItem implements IItemCharge, IBarHelper {
 
@@ -39,7 +41,7 @@ public class PEShears extends ShearsItem implements IItemCharge, IBarHelper {
 								Tool.Rule.minesAndDrops(ItemHelper.blockTag(PETags.Blocks.MINEABLE_WITH_PE_SHEARS), matterType.getSpeed()),
 								Tool.Rule.overrideSpeed(ItemHelper.blockTag(BlockTags.LEAVES), 15.0F),
 								Tool.Rule.overrideSpeed(ItemHelper.blockTag(BlockTags.WOOL), 5.0F),
-								Tool.Rule.overrideSpeed(List.of(Blocks.VINE, Blocks.GLOW_LICHEN), 2.0F)
+								Tool.Rule.overrideSpeed(HolderSet.direct(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.VINE), BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.GLOW_LICHEN)), 2.0F)
 						), 1.0F, 1))
 		);
 		this.matterType = matterType;

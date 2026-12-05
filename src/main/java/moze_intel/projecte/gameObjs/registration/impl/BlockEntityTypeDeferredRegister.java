@@ -132,7 +132,7 @@ public class BlockEntityTypeDeferredRegister extends PEDeferredRegister<BlockEnt
 		@SuppressWarnings("ConstantConditions")
 		public BlockEntityTypeRegistryObject<BE> build() {
 			//Note: There is no data fixer type as forge does not currently have a way exposing data fixers to mods yet
-			BlockEntityTypeRegistryObject<BE> holder = registerPE(block.getName(), () -> BlockEntityType.Builder.<BE>of(factory, block.getBlocks()).build(null));
+			BlockEntityTypeRegistryObject<BE> holder = registerPE(block.getName(), () -> new BlockEntityType<>(factory, java.util.Set.of(block.getBlocks())));
 			holder.tickers(clientTicker, serverTicker);
 			holder.capabilities(capabilityProviders.isEmpty() ? null : capabilityProviders);
 			return holder;

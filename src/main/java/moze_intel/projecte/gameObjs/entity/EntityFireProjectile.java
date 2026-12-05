@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.server.level.ServerLevel;
 
 public class EntityFireProjectile extends NoGravityThrowableProjectile {
 
@@ -66,7 +67,7 @@ public class EntityFireProjectile extends NoGravityThrowableProjectile {
 			ItemStack found = PlayerHelper.findFirstItem(player, fromArcana ? PEItems.ARCANA_RING : PEItems.IGNITION_RING);
 			if (!found.isEmpty() && ItemPE.consumeFuel(player, found, 32, true)) {
 				Entity ent = result.getEntity();
-				if (ent.hurt(level().damageSources().inFire(), 5)) {
+				if (ent.hurtServer((ServerLevel) level(), level().damageSources().inFire(), 5)) {
 					ent.igniteForSeconds(5);
 				}
 			}

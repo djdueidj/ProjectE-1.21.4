@@ -116,7 +116,7 @@ public class BrewingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
 
 	private <T> void addReagents(Set<ItemInfo> allReagents, List<PotionBrewing.Mix<T>> conversions) {
 		for (PotionBrewing.Mix<T> conversion : conversions) {
-			for (ItemStack r : conversion.ingredient().getItems()) {
+			for (ItemStack r : conversion.ingredient().items().map(holder -> new ItemStack(holder.value())).toList()) {
 				allReagents.add(ItemInfo.fromStack(r));
 			}
 		}

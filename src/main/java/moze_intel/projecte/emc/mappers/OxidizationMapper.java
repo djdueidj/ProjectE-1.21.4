@@ -18,6 +18,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforge.registries.datamaps.builtin.Oxidizable;
+import net.minecraft.core.Holder;
 
 @EMCMapper
 public class OxidizationMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
@@ -29,7 +30,7 @@ public class OxidizationMapper implements IEMCMapper<NormalizedSimpleStack, Long
 		int recipeCount = 0;
 		for (Map.Entry<ResourceKey<Block>, Oxidizable> entry : blocks.getDataMap(NeoForgeDataMaps.OXIDIZABLES).entrySet()) {
 			//Add conversions both directions due to scraping
-			Block block = blocks.get(entry.getKey());
+			Block block = blocks.get(entry.getKey()).map(Holder.Reference::value).orElse(null);
 			if (block != null) {
 				NSSItem unweathered = NSSItem.createItem(block);
 				NSSItem weathered = NSSItem.createItem(entry.getValue().nextOxidationStage());

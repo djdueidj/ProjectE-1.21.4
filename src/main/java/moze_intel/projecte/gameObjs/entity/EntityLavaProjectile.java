@@ -20,6 +20,7 @@ import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.server.level.ServerLevel;
 
 public class EntityLavaProjectile extends NoGravityThrowableProjectile {
 
@@ -84,7 +85,7 @@ public class EntityLavaProjectile extends NoGravityThrowableProjectile {
 			ItemStack found = PlayerHelper.findFirstItem(player, PEItems.VOLCANITE_AMULET);
 			if (!found.isEmpty() && ItemPE.consumeFuel(player, found, 32, true)) {
 				Entity ent = result.getEntity();
-				if (ent.hurt(level().damageSources().inFire(), 5)) {
+				if (ent.hurtServer((ServerLevel) level(), level().damageSources().inFire(), 5)) {
 					ent.igniteForSeconds(5);
 				}
 			}

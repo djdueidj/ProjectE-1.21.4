@@ -37,14 +37,9 @@ public class Zero extends PEToggleItem implements IPedestalItem, IItemCharge, IB
 		super(props.component(PEDataComponentTypes.CHARGE.get(), 0));
 	}
 
-	@Override
-	public boolean hasCraftingRemainingItem(@NotNull ItemStack stack) {
-		return true;
-	}
-
 	@NotNull
 	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack stack) {
+	public ItemStack getCraftingRemainder(@NotNull ItemStack stack) {
 		return stack.copy();
 	}
 

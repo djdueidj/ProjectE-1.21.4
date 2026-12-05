@@ -57,6 +57,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
+import net.minecraft.world.item.crafting.RecipeAccess;
 
 public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider, RecipeCraftingHolder {
 
@@ -500,7 +501,7 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 				list.add(recipeHolder);
 				//Validate it is actually a cooking recipe
 				if (recipeHolder.value() instanceof SmeltingRecipe recipe) {
-					createExperience(level, popVec, entry.getIntValue(), recipe.getExperience());
+					createExperience(level, popVec, entry.getIntValue(), recipe.experience());
 				}
 			}
 		}

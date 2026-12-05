@@ -53,7 +53,7 @@ public class VoidRing extends GemEternalDensity implements IPedestalItem, IExtra
 	@Override
 	public boolean doExtraFunction(@NotNull Player player, @NotNull ItemStack stack, InteractionHand hand) {
 		ItemCooldowns cooldowns = player.getCooldowns();
-		if (cooldowns.isOnCooldown(this)) {
+		if (cooldowns.isOnCooldown(stack)) {
 			return false;
 		}
 		BlockHitResult lookingAt = PlayerHelper.getBlockLookingAt(player, 64);
@@ -71,7 +71,7 @@ public class VoidRing extends GemEternalDensity implements IPedestalItem, IExtra
 			player.resetFallDistance();
 			player.teleportTo(event.getTargetX(), event.getTargetY(), event.getTargetZ());
 			player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1, 1);
-			cooldowns.addCooldown(this, SharedConstants.TICKS_PER_SECOND / 2);
+			cooldowns.addCooldown(stack, SharedConstants.TICKS_PER_SECOND / 2);
 			return true;
 		}
 		return false;

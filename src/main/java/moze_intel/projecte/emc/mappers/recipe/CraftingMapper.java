@@ -96,7 +96,7 @@ public class CraftingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
 							//Note: The unchecked cast is needed as while the IDE doesn't have a warning without it,
 							// it will not actually compile due to IRecipeType's generic only having to be of IRecipe<?>
 							// so no information is stored about the type of inventory for the recipe
-							recipes = recipeManager.getAllRecipesFor((RecipeType) recipeType);
+							recipes = new ArrayList<>(recipeManager.getRecipes().stream().filter(holder -> holder.value().getType() == recipeType).toList());
 						}
 						int numHandled = 0;
 						for (RecipeHolder<?> recipeHolder : recipes) {

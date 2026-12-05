@@ -47,14 +47,9 @@ public class EvertideAmulet extends ItemPE implements IProjectileShooter, IPedes
 		super(props);
 	}
 
-	@Override
-	public boolean hasCraftingRemainingItem(@NotNull ItemStack stack) {
-		return true;
-	}
-
 	@NotNull
 	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack stack) {
+	public ItemStack getCraftingRemainder(@NotNull ItemStack stack) {
 		return stack.copy();
 	}
 

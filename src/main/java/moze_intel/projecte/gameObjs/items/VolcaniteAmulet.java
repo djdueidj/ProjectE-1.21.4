@@ -45,14 +45,9 @@ public class VolcaniteAmulet extends ItemPE implements IProjectileShooter, IPede
 		super(props.component(PEDataComponentTypes.STORED_EMC.get(), 0L));
 	}
 
-	@Override
-	public boolean hasCraftingRemainingItem(@NotNull ItemStack stack) {
-		return true;
-	}
-
 	@NotNull
 	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack stack) {
+	public ItemStack getCraftingRemainder(@NotNull ItemStack stack) {
 		return stack.copy();
 	}
 

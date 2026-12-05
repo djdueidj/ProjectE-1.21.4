@@ -19,7 +19,8 @@ public abstract class NoGravityThrowableProjectile extends ThrowableProjectile {
 	}
 
 	protected NoGravityThrowableProjectile(EntityType<? extends ThrowableProjectile> type, LivingEntity shooter, Level level) {
-		super(type, shooter, level);
+		super(type, level);
+		setOwner(shooter);
 		setNoGravity(true);
 	}
 

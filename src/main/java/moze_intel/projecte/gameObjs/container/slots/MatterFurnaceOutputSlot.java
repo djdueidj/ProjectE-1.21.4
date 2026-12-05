@@ -55,6 +55,6 @@ public class MatterFurnaceOutputSlot extends InventoryContainerSlot {
 		}
 
 		removeCount = 0;
-		EventHooks.firePlayerSmeltedEvent(player, stack);
+		EventHooks.firePlayerSmeltedEvent(player, stack, 1);
 	}
 }

@@ -40,7 +40,7 @@ public record GemData(boolean isWhitelist, Set<ItemStack> whitelist, List<ItemSt
 					//Like ItemStackLinkedSet.createTypeAndComponentsSet() except makes use of the expected size
 					ByteBufCodecs.collection(size -> new ObjectLinkedOpenCustomHashSet<>(size, ItemStackLinkedSet.TYPE_AND_TAG))
 			), GemData::whitelist,
-			ItemStack.LIST_STREAM_CODEC, GemData::consumed,
+			ItemStack.OPTIONAL_LIST_STREAM_CODEC, GemData::consumed,
 			GemData::new
 	);
 

@@ -28,6 +28,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import org.jetbrains.annotations.NotNull;
 import moze_intel.projecte.utils.ItemHelper;
+import net.minecraft.core.component.DataComponents;
 
 public class PESword extends SwordItem implements IExtraFunction, IItemCharge, IBarHelper, IHasConditionalAttributes {
 
@@ -37,7 +38,7 @@ public class PESword extends SwordItem implements IExtraFunction, IItemCharge, I
 	public PESword(IMatterType matterType, int numCharges, int damage, Properties props) {
 		super(matterType.asToolMaterial(), damage, -2.4F, ItemHelper.unbreakable(props)
 				.component(DataComponents.TOOL, new Tool(List.of(
-						Tool.Rule.deniesDrops(matterType.getIncorrectBlocksForDrops()),
+						Tool.Rule.deniesDrops(ItemHelper.blockTag(matterType.getIncorrectBlocksForDrops())),
 						Tool.Rule.minesAndDrops(ItemHelper.blockTag(PETags.Blocks.MINEABLE_WITH_PE_SWORD), matterType.getSpeed()),
 						Tool.Rule.overrideSpeed(ItemHelper.blockTag(BlockTags.SWORD_EFFICIENT), 1.5F)
 				), 1.0F, 2))
@@ -84,12 +85,6 @@ public class PESword extends SwordItem implements IExtraFunction, IItemCharge, I
 		return true;
 	}
 
-	@NotNull
-	@Override
-	public AABB getSweepHitBox(@NotNull ItemStack stack, @NotNull Player player, @NotNull Entity target) {
-		int charge = getCharge(stack);
-		return target.getBoundingBox().inflate(charge, charge / 4D, charge);
-	}
 
 	@Override
 	public boolean doExtraFunction(@NotNull Player player, @NotNull ItemStack stack, InteractionHand hand) {
