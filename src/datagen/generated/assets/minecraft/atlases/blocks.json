@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "sources": [
     {
       "type": "minecraft:single",
