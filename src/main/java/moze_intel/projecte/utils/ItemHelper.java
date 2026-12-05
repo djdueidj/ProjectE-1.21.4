@@ -20,7 +20,6 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import java.util.stream.StreamSupport;
 
 /**
  * Helpers for Inventories, ItemStacks, Items, and the Ore Dictionary Notice: Please try to keep methods tidy and alphabetically ordered. Thanks!
@@ -31,7 +30,8 @@ public final class ItemHelper {
 	 * 1.21.4 removed {@code InteractionResultHolder}; these helpers keep the old call sites readable by returning the plain result.
 	 */
 	public static HolderSet<Block> blockTag(TagKey<Block> tag) {
-		return HolderSet.direct(StreamSupport.stream(BuiltInRegistries.BLOCK.getTagOrEmpty(tag).spliterator(), false).toList());
+		//Note: Tags are not bound yet while items are being registered, so the bootstrap lookup has to be used
+		return BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK).getOrThrow(tag);
 	}
 
 	public static InteractionResult interactionSuccess(ItemStack stack) {
