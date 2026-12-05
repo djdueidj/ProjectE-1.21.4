@@ -60,7 +60,6 @@ import net.minecraft.world.level.block.GrowingPlantBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.LiquidBlockContainer;
-import net.minecraft.world.level.block.MossBlock;
 import net.minecraft.world.level.block.NyliumBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.StemBlock;
@@ -88,6 +87,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.server.level.ServerExplosion;
+import net.minecraft.world.level.ExplosionDamageCalculator;
 
 /**
  * Helper class for anything that touches a World. Notice: Please try to keep methods tidy and alphabetically ordered. Thanks!
@@ -171,12 +172,14 @@ public final class WorldHelper {
 	 */
 	public static void createNovaExplosion(Level level, Entity exploder, double x, double y, double z, float power) {
 		if (level instanceof ServerLevel serverLevel) {
-			Explosion.BlockInteraction mode = level.getGameRules().getBoolean(GameRules.RULE_TNT_EXPLOSION_DROP_DECAY) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY;
-			NovaExplosion explosion = new NovaExplosion(level, exploder, x, y, z, power, mode);
-			if (!EventHooks.onExplosionStart(level, explosion)) {
+			Explosion.BlockInteraction mode = serverLevel.getGameRules().getBoolean(GameRules.RULE_TNT_EXPLOSION_DROP_DECAY) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY;
+			Vec3 center = new Vec3(x, y, z);
+			List<BlockPos> particlePositions = collectExplosionPositions(serverLevel, center, power);
+			ServerExplosion explosion = new ServerExplosion(serverLevel, exploder, Explosion.getDefaultDamageSource(serverLevel, exploder),
+					new ExplosionDamageCalculator(), center, power, false, mode);
+			if (!EventHooks.onExplosionStart(serverLevel, explosion)) {
 				explosion.explode();
-				List<BlockPos> particlePositions = explosion.finalizeExplosion();
-				NovaExplosionSyncPKT packet = new NovaExplosionSyncPKT(explosion.center(), explosion.radius(), explosion.getExplosionSound(), particlePositions);
+				NovaExplosionSyncPKT packet = new NovaExplosionSyncPKT(center, power, SoundEvents.GENERIC_EXPLODE, particlePositions);
 				for (ServerPlayer player : serverLevel.players()) {
 					//Based on ServerLevel#explode's range check
 					if (player.distanceToSqr(x, y, z) < 4_096.0) {
@@ -185,6 +188,22 @@ public final class WorldHelper {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Collects the positions of the blocks that are within the blast radius so that the client can spawn particles for them.
+	 */
+	private static List<BlockPos> collectExplosionPositions(ServerLevel level, Vec3 center, float radius) {
+		List<BlockPos> positions = new ArrayList<>();
+		int range = Mth.ceil(radius);
+		BlockPos origin = BlockPos.containing(center);
+		double radiusSquared = radius * radius;
+		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-range, -range, -range), origin.offset(range, range, range))) {
+			if (center.distanceToSqr(Vec3.atCenterOf(pos)) <= radiusSquared && !level.getBlockState(pos).isAir()) {
+				positions.add(pos.immutable());
+			}
+		}
+		return positions;
 	}
 
 	public static void drainFluid(@Nullable Player player, Level level, BlockPos pos, BlockState state) {
@@ -566,7 +585,7 @@ public final class WorldHelper {
 	private static boolean onlyAffectsOtherBlocks(Block block) {
 		//We don't want these to be broken as the bonemeal affects a different block than the one in their position,
 		// and either doesn't or has a chance of not changing whether bonemeal can be applied
-		return block instanceof GrassBlock || block instanceof NyliumBlock || block instanceof MossBlock;
+		return block instanceof GrassBlock || block instanceof NyliumBlock;
 	}
 
 	private static <DATA> boolean validState(DATA data, BiPredicate<BlockState, DATA> stateChecker, BlockState state, Level level, BlockPos pos, Player player) {
