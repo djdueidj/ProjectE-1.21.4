@@ -31,7 +31,7 @@ jobs:
           mkdir -p mods
           cp "$WS"/build/libs/projecte-*.jar mods/ 2>/dev/null || true
           rm -f mods/*-api.jar mods/*-sources.jar
-          cp "$WS"/ci-mods/*.jar mods/
+          curl -sL -o mods/AvaritiaNeo.jar https://cdn.modrinth.com/data/j5gjLUvf/versions/vG8UVsVv/AvaritiaNeo-1.21.4-1.0.8.jar
           ls -la mods
           echo "eula=true" > eula.txt
           printf 'level-type=minecraft\:flat\nonline-mode=false\nmax-tick-time=-1\n' > server.properties
@@ -83,8 +83,7 @@ jobs:
           rm -rf "$WS/run/saves/SmokeWorld"
           cp -r "$RUNNER_TEMP/srv/world" "$WS/run/saves/SmokeWorld"
           rm -f "$WS/run/saves/SmokeWorld/session.lock"
-          cp "$RUNNER_TEMP"/srv/mods/*.jar "$WS/run/mods/" 2>/dev/null || true
-          rm -f "$WS/run/mods/projecte-"*.jar
+          cp "$WS"/ci-mods/*.jar "$WS/run/mods/" 2>/dev/null || true
           mkdir -p "$WS/run"
           printf 'version:3955\nonboardAccessibility:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:2\nsimulationDistance:2\ngraphicsMode:0\nmipmapLevels:0\ncustomColors:true\nfancyGraphics:false\nparticles:2\nguiScale:2\nmaxFps:30\nfullscreen:false\npauseOnLostFocus:false\nao:false\n' > "$WS/run/options.txt"
           Xvfb :99 -screen 0 1280x800x24 +extension GLX &
@@ -94,7 +93,7 @@ jobs:
           export MESA_GL_VERSION_OVERRIDE=4.5
           export MESA_GLSL_VERSION_OVERRIDE=450
           cd "$WS"
-          ( timeout 900 ./gradlew runClient --no-daemon > client.out 2>&1 || true ) &
+          ( timeout 900 ./gradlew runClient -Ppe_quickplay=SmokeWorld --no-daemon > client.out 2>&1 || true ) &
           CPID=$!
           OK=0
           for i in $(seq 1 180); do
