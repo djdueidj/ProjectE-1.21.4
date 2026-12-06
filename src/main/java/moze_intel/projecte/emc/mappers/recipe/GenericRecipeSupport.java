@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -218,10 +219,25 @@ public final class GenericRecipeSupport {
 
 		private Hints(@NotNull Class<?> type) {
 			for (Method method : type.getMethods()) {
-				if (method.getParameterCount() != 0 || Modifier.isStatic(method.getModifiers()) || method.getDeclaringClass() == Object.class) {
+				if (Modifier.isStatic(method.getModifiers()) || method.getDeclaringClass() == Object.class) {
 					continue;
 				}
 				Class<?> returnType = method.getReturnType();
+				if (method.getParameterCount() == 1) {
+					//Modded recipes often expose their result only as getResultItem(HolderLookup.Provider), so remember those separately
+					String contextualName = method.getName().toLowerCase(Locale.ROOT);
+					Class<?> parameterType = method.getParameterTypes()[0];
+					if ((contextualName.contains("result") || contextualName.contains("output"))
+						&& (ItemStack.class.isAssignableFrom(returnType) || Item.class.isAssignableFrom(returnType) || Holder.class.isAssignableFrom(returnType))
+						&& (parameterType.isAssignableFrom(RegistryAccess.class) || parameterType == HolderLookup.Provider.class
+							|| parameterType.isAssignableFrom(HolderLookup.Provider.class) || parameterType == HolderLookup.class)) {
+						contextualOutputMethods.add(method);
+					}
+					continue;
+				}
+				if (method.getParameterCount() != 0) {
+					continue;
+				}
 				if (returnType == void.class) {
 					continue;
 				}

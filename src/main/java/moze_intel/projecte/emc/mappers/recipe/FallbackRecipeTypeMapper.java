@@ -9,6 +9,7 @@ import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import moze_intel.projecte.config.PEConfigTranslations;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -46,7 +47,15 @@ public class FallbackRecipeTypeMapper extends BaseRecipeTypeMapper {
 		//Note: We no longer require the recipe to be one of the vanilla crafting classes, as recipes from other mods' crafting
 		// stations (crafting tables, extreme crafting tables, ...) can be resolved generically via their placement info,
 		// recipe display, or a reflective lookup of their result. This also covers recipes that extend the vanilla classes.
-		return super.handleRecipe(mapper, recipeHolder, registryAccess, fakeGroupManager);
+		boolean handled = super.handleRecipe(mapper, recipeHolder, registryAccess, fakeGroupManager);
+		if (!handled && moze_intel.projecte.PECore.LOGGER.isDebugEnabled()) {
+			Recipe<?> value = recipeHolder.value();
+			ItemStack output = getRecipeOutput(value, registryAccess);
+			Collection<Ingredient> ingredients = getIngredients(value);
+			moze_intel.projecte.PECore.LOGGER.debug("Skipped recipe {} of type {}: special={}, output={}, ingredients={}",
+					recipeHolder.id().location(), value.getType(), value.isSpecial(), output, ingredients.size());
+		}
+		return handled;
 	}
 
 	@Override
