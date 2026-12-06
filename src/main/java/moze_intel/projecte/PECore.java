@@ -262,7 +262,7 @@ public class PECore {
 	 * Debug aid: reports how many items of a mod actually received an EMC value, so that the coverage of a compatibility layer can be
 	 * verified from a plain server log.
 	 */
-	private static void logModdedEmcCoverage(RegistryAccess registryAccess) {
+	private static void logModdedEmcCoverage() {
 		if (!PECore.LOGGER.isDebugEnabled()) {
 			return;
 		}
@@ -306,7 +306,7 @@ public class PECore {
 			try {
 				EMCMappingHandler.map(emcUpdateResourceManager.serverResources(), emcUpdateResourceManager.registryAccess(), emcUpdateResourceManager.resourceManager());
 				PECore.LOGGER.info("Registered {} EMC values. (took {} ms)", EMCMappingHandler.getEmcMapSize(), System.currentTimeMillis() - start);
-				logModdedEmcCoverage(registryAccess());
+				logModdedEmcCoverage();
 			} catch (Throwable t) {
 				PECore.LOGGER.error("Error calculating EMC values", t);
 			}
