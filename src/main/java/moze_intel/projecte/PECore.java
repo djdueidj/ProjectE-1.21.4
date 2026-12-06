@@ -258,6 +258,39 @@ public class PECore {
 		});
 	}
 
+	/**
+	 * Debug aid: reports how many items of a mod actually received an EMC value, so that the coverage of a compatibility layer can be
+	 * verified from a plain server log.
+	 */
+	private static void logModdedEmcCoverage(RegistryAccess registryAccess) {
+		if (!PECore.LOGGER.isDebugEnabled()) {
+			return;
+		}
+		java.util.Map<String, int[]> counts = new java.util.TreeMap<>();
+		StringBuilder valued = new StringBuilder();
+		StringBuilder missing = new StringBuilder();
+		for (net.minecraft.world.item.Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+			net.minecraft.resources.ResourceLocation key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+			if (key.getNamespace().equals("minecraft") || key.getNamespace().equals("projecte")) {
+				continue;
+			}
+			int[] entry = counts.computeIfAbsent(key.getNamespace(), k -> new int[2]);
+			long emc = moze_intel.projecte.emc.EMCMappingHandler.getStoredEmcValue(moze_intel.projecte.api.nss.NSSItem.createItem(item));
+			if (emc > 0) {
+				entry[0]++;
+				valued.append(' ').append(key).append('=').append(emc);
+			} else {
+				entry[1]++;
+				missing.append(' ').append(key);
+			}
+		}
+		for (java.util.Map.Entry<String, int[]> entry : counts.entrySet()) {
+			PECore.LOGGER.debug("EMC coverage for {}: {} with value, {} without", entry.getKey(), entry.getValue()[0], entry.getValue()[1]);
+		}
+		PECore.LOGGER.debug("EMC values for modded items:{}", valued);
+		PECore.LOGGER.debug("Modded items without EMC:{}", missing);
+	}
+
 	private static void registerDispenseBehavior(DispenseItemBehavior behavior, ItemLike... items) {
 		for (ItemLike item : items) {
 			DispenserBlock.registerBehavior(item, behavior);
@@ -273,6 +306,7 @@ public class PECore {
 			try {
 				EMCMappingHandler.map(emcUpdateResourceManager.serverResources(), emcUpdateResourceManager.registryAccess(), emcUpdateResourceManager.resourceManager());
 				PECore.LOGGER.info("Registered {} EMC values. (took {} ms)", EMCMappingHandler.getEmcMapSize(), System.currentTimeMillis() - start);
+				logModdedEmcCoverage(registryAccess());
 			} catch (Throwable t) {
 				PECore.LOGGER.error("Error calculating EMC values", t);
 			}
