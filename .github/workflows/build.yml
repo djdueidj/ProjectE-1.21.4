@@ -31,7 +31,7 @@ jobs:
           mkdir -p mods
           cp "$WS"/build/libs/projecte-*.jar mods/ 2>/dev/null || true
           rm -f mods/*-api.jar mods/*-sources.jar
-          curl -sL -o mods/AvaritiaNeo.jar https://cdn.modrinth.com/data/j5gjLUvf/versions/vG8UVsVv/AvaritiaNeo-1.21.4-1.0.8.jar
+          cp "$WS"/ci-mods/*.jar mods/
           ls -la mods
           echo "eula=true" > eula.txt
           printf 'level-type=minecraft\:flat\nonline-mode=false\nmax-tick-time=-1\n' > server.properties
