@@ -84,6 +84,12 @@ public final class GenericRecipeSupport {
 				return stack;
 			}
 		}
+		for (Method method : hints.contextualOutputMethods) {
+			ItemStack stack = toStack(invokeWithContext(method, recipe, registryAccess));
+			if (!stack.isEmpty()) {
+				return stack;
+			}
+		}
 		for (Field field : hints.outputFields) {
 			ItemStack stack = toStack(read(field, recipe));
 			if (!stack.isEmpty()) {
@@ -174,6 +180,18 @@ public final class GenericRecipeSupport {
 	}
 
 	@Nullable
+	private static Object invokeWithContext(@NotNull Method method, @NotNull Object target, @NotNull Object context) {
+		try {
+			if (!method.canAccess(target)) {
+				method.setAccessible(true);
+			}
+			return method.invoke(target, context);
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	@Nullable
 	private static Object read(@NotNull Field field, @NotNull Object target) {
 		try {
 			if (!field.canAccess(target)) {
@@ -192,6 +210,7 @@ public final class GenericRecipeSupport {
 
 		private final List<Method> ingredientMethods = new ArrayList<>();
 		private final List<Method> outputMethods = new ArrayList<>();
+		private final List<Method> contextualOutputMethods = new ArrayList<>();
 		private final List<Method> amountMethods = new ArrayList<>();
 		private final List<Field> ingredientFields = new ArrayList<>();
 		private final List<Field> outputFields = new ArrayList<>();
@@ -219,7 +238,8 @@ public final class GenericRecipeSupport {
 				}
 				if (returnType == int.class || returnType == Integer.class) {
 					if (name.equals("cost") || name.equals("getcost") || name.equals("amount") || name.equals("getamount") || name.equals("count")
-						|| name.equals("getcount") || name.equals("required") || name.equals("getrequired")) {
+						|| name.equals("getcount") || name.equals("required") || name.equals("getrequired") || name.equals("inputcount")
+						|| name.equals("getinputcount") || name.equals("inputamount") || name.equals("getinputamount")) {
 						amountMethods.add(method);
 					}
 				}
@@ -240,7 +260,8 @@ public final class GenericRecipeSupport {
 						}
 					}
 					if (fieldType == int.class || fieldType == Integer.class) {
-						if (name.equals("cost") || name.equals("amount") || name.equals("count") || name.equals("required")) {
+						if (name.equals("cost") || name.equals("amount") || name.equals("count") || name.equals("required")
+							|| name.equals("inputcount") || name.equals("inputamount")) {
 							amountFields.add(field);
 						}
 					}
