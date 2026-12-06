@@ -55,7 +55,7 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 	public boolean handleRecipe(IMappingCollector<NormalizedSimpleStack, Long> mapper, RecipeHolder<?> recipeHolder, RegistryAccess registryAccess,
 			INSSFakeGroupManager fakeGroupManager) {
 		Recipe<?> recipe = recipeHolder.value();
-		if (recipe.isSpecial()) {
+		if (recipe.isSpecial() && skipSpecialRecipe(recipe)) {
 			//Skip handling of any "special" recipes as they might have issues if we try to handle them
 			return false;
 		}
@@ -173,7 +173,15 @@ public abstract class BaseRecipeTypeMapper implements IRecipeTypeMapper {
 		return scaled;
 	}
 
-	private static boolean isVanillaRecipe(Recipe<?> recipe) {
+	/**
+	 * Vanilla marks recipes that are not offered in the recipe book as "special". Modded crafting stations frequently do the same for
+	 * every one of their recipes, which would leave all of them without an EMC value, so subclasses may allow those to be handled.
+	 */
+	protected boolean skipSpecialRecipe(Recipe<?> recipe) {
+		return true;
+	}
+
+	protected static boolean isVanillaRecipe(Recipe<?> recipe) {
 		return recipe instanceof CraftingRecipe || recipe instanceof AbstractCookingRecipe || recipe instanceof SingleItemRecipe
 			   || recipe instanceof SmithingRecipe;
 	}

@@ -59,6 +59,13 @@ public class FallbackRecipeTypeMapper extends BaseRecipeTypeMapper {
 	}
 
 	@Override
+	protected boolean skipSpecialRecipe(Recipe<?> recipe) {
+		//The fallback mapper is the last resort, so modded "special" recipes (nearly every modded crafting station flags its recipes that
+		// way) are still worth a try as long as they are not one of the vanilla classes, which are skipped like before.
+		return isVanillaRecipe(recipe);
+	}
+
+	@Override
 	protected Collection<Ingredient> getIngredients(Recipe<?> recipe) {
 		Collection<Ingredient> ingredients = super.getIngredients(recipe);
 		if (ingredients.isEmpty()) {
